@@ -53,7 +53,7 @@ Errors are JSON: `{ "error": "validation_error", "message": "...", "fields": { "
 
 8. **One set of demo rules** (`server/demo/logic.ts`) used by both the server and the browser. The server checks every action;
    if it can't be reached, the same rules run in the browser so a demo never looks broken.
-9. **Save first, email second.** Contact messages go to SQLite, then to email through FormSubmit. Failed emails are tried again each hour.
+9. **Save first, email second.** Contact messages go to SQLite, then to email from Uttam's own Gmail (an app password, so no outside service sees them). Failed emails are tried again each hour for a week.
 
 ## What I would add next
 
