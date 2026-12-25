@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Uttam Dhakal · Software Engineer, Adelaide</title>
+    <meta name="description" content="Uttam Dhakal builds websites, APIs and automations for small businesses in Adelaide, and self-hosts his own work on a home server." />
+    <meta name="theme-color" content="#07090d" />
+    <meta property="og:title" content="Uttam Dhakal · Software Engineer" />
+    <meta property="og:description" content="Websites, APIs and automations, built and self-hosted in Adelaide." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="img/portrait.webp" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="nav" id="nav">
+      <a class="logo mono" href="#top" aria-label="Uttam Dhakal, home">ud<span class="caret">_</span></a>
+      <nav aria-label="Sections">
+        <ul class="nav-links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#log">Log</a></li>
+          <li><a href="#status">Status</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="kbd-btn mono" id="open-palette" type="button" aria-label="Open command menu">
+          <span>⌘</span>K
+        </button>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow mono reveal"><span class="pulse" aria-hidden="true"></span> Open to projects · <span data-bind="location">Adelaide, South Australia</span></p>
+          <h1 class="reveal">I build practical software for real-world problems.</h1>
+          <p class="lede reveal" data-bind="intro"></p>
+          <div class="cta reveal">
+            <a class="btn primary" href="#work">See my work</a>
+            <a class="btn ghost" href="#contact" data-topic="website">Start a project</a>
+          </div>
+          <ul class="hero-facts mono reveal" aria-label="Quick facts">
+            <li><b>BIT</b> Federation University</li>
+            <li><b id="fact-projects">4</b> projects shipped</li>
+            <li><b>1</b> home server, always on</li>
+          </ul>
+        </div>
+
+        <div class="terminal reveal" id="terminal" aria-label="Interactive terminal">
+          <div class="term-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="term-title mono">uttam@home-server: ~</span>
+            <span class="term-hint mono">type <kbd>help</kbd></span>
+          </div>
+          <div class="term-body mono" id="term-out" role="log" aria-live="polite"></div>
+          <form class="term-input mono" id="term-form" autocomplete="off">
+            <label for="term-input"><span class="prompt">➜</span> <span class="cwd">~</span></label>
+            <input id="term-input" name="cmd" spellcheck="false" autocapitalize="off" aria-label="Terminal command" placeholder="help" />
+          </form>
+        </div>
+      </section>
+
+      <!-- WORK -->
+      <section class="section" id="work" aria-labelledby="work-title">
+        <header class="section-head reveal">
+          <p class="kicker mono">01 / work</p>
+          <h2 id="work-title">Selected work</h2>
+          <p class="section-sub">Each project starts with a real problem. Open a card to see the case study: the problem, what I built, the result and the trade-off I made.</p>
+        </header>
+        <div class="filters mono" id="tag-filters" role="toolbar" aria-label="Filter projects by technology"></div>
+        <div class="projects" id="projects" aria-live="polite"></div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="section" id="services" aria-labelledby="services-title">
+        <header class="section-head reveal">
+          <p class="kicker mono">02 / services</p>
+          <h2 id="services-title">What I can build for you</h2>
+          <p class="section-sub">For local businesses and teams who need something that works, is easy to use and does not cost a fortune to run.</p>
+        </header>
+        <div class="services" id="services-list"></div>
+        <ol class="process reveal" aria-label="How a project runs">
+          <li><span class="mono">01</span><b>Understand</b>A short chat about your business and what is slowing you down.</li>
+          <li><span class="mono">02</span><b>Design</b>A simple plan and a clickable draft before any heavy building.</li>
+          <li><span class="mono">03</span><b>Build and test</b>Working software, tested on phones and computers.</li>
+          <li><span class="mono">04</span><b>Launch and support</b>Go live, then small fixes and changes as you grow.</li>
+        </ol>
+      </section>
+
+      <!-- STACK -->
+      <section class="section" id="stack" aria-labelledby="stack-title">
+        <header class="section-head reveal">
+          <p class="kicker mono">03 / stack</p>
+          <h2 id="stack-title">Tools I use</h2>
+          <p class="section-sub">A focused toolkit. This very site uses most of it.</p>
+        </header>
+        <div class="stack" id="stack-list"></div>
+      </section>
+
+      <!-- JOURNEY -->
+      <section class="section" id="journey" aria-labelledby="journey-title">
+        <header class="section-head reveal">
+          <p class="kicker mono">04 / journey</p>
+          <h2 id="journey-title">How I got here</h2>
+        </header>
+        <div class="journey">
+          <figure class="portrait reveal">
+            <img src="img/portrait.webp" srcset="img/portrait-sm.webp 320w, img/portrait.webp 640w" sizes="(max-width: 760px) 70vw, 320px" width="640" height="800" alt="Portrait of Uttam Dhakal" loading="lazy" decoding="async" />
+            <figcaption class="mono"><span class="pulse" aria-hidden="true"></span> Adelaide, SA</figcaption>
+          </figure>
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+      </section>
+
+      <!-- LOG -->
+      <section class="section" id="log" aria-labelledby="log-title">
+        <header class="section-head reveal">
+          <p class="kicker mono">05 / build log</p>
+          <h2 id="log-title">Notes from the build</h2>
+          <p class="section-sub">Short write-ups on decisions behind this site. Served by the same API you can test below.</p>
+        </header>
+        <div class="posts" id="posts"></div>
+      </section>
+
+      <!-- STATUS -->
+      <section class="section" id="status" aria-labelledby="status-title">
+        <header class="section-head reveal">
+          <p class="kicker mono">06 / system</p>
+          <h2 id="status-title">Live system status</h2>
+          <p class="section-sub">This page is served from my own home server. These numbers come from it right now.</p>
+        </header>
+        <div class="status-grid">
+          <div class="panel status-panel reveal">
+            <div class="status-head">
+              <span class="status-dot" id="st-dot" aria-hidden="true"></span>
+              <span class="mono" id="st-label">Checking the server…</span>
+            </div>
+            <dl class="metrics mono">
+              <div><dt>Uptime</dt><dd id="st-uptime">–</dd></div>
+              <div><dt>Latency</dt><dd id="st-latency">–</dd></div>
+              <div><dt>Runtime</dt><dd id="st-node">–</dd></div>
+              <div><dt>Database</dt><dd id="st-db">–</dd></div>
+              <div><dt>Host</dt><dd id="st-host">–</dd></div>
+              <div><dt>Version</dt><dd id="st-version">–</dd></div>
+            </dl>
+            <canvas id="st-spark" class="spark" height="56" aria-label="Recent response times"></canvas>
+            <p class="fine mono" id="st-note">Polled every 10 seconds.</p>
+          </div>
+
+          <div class="panel explorer reveal">
+            <div class="explorer-head">
+              <h3>API explorer</h3>
+              <p class="fine">Real endpoints. Click one to call it.</p>
+            </div>
+            <div class="endpoints mono" id="endpoints">
+              <button type="button" data-path="/health"><span class="verb">GET</span>/api/health</button>
+              <button type="button" data-path="/projects?featured=true"><span class="verb">GET</span>/api/projects?featured=true</button>
+              <button type="button" data-path="/projects/portfolio-platform"><span class="verb">GET</span>/api/projects/:slug</button>
+              <button type="button" data-path="/posts"><span class="verb">GET</span>/api/posts</button>
+              <button type="button" data-path="/profile"><span class="verb">GET</span>/api/profile</button>
+            </div>
+            <div class="response">
+              <div class="response-bar mono"><span id="ex-status">Pick an endpoint</span><span id="ex-time"></span></div>
+              <pre class="mono" id="ex-body" tabindex="0" aria-label="Response body">// response appears here</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <header class="section-head reveal">
+          <p class="kicker mono">07 / contact</p>
+          <h2 id="contact-title">Let's build something</h2>
+          <p class="section-sub">Tell me what you need. Messages go straight to my server, and I'll get back to you as soon as I can.</p>
+        </header>
+        <div class="contact">
+          <form class="panel contact-form reveal" id="contact-form" novalidate>
+            <div class="field">
+              <label for="cf-name">Name</label>
+              <input id="cf-name" name="name" autocomplete="name" required minlength="2" maxlength="80" />
+              <p class="err" id="cf-name-err"></p>
+            </div>
+            <div class="field">
+              <label for="cf-email">Email</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="120" />
+              <p class="err" id="cf-email-err"></p>
+            </div>
+            <div class="field">
+              <label for="cf-topic">What is it about?</label>
+              <select id="cf-topic" name="topic">
+                <option value="website">A website</option>
+                <option value="automation">An automation or tool</option>
+                <option value="job">A job opportunity</option>
+                <option value="other">Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cf-message">Message <span class="count mono" id="cf-count">0 / 2000</span></label>
+              <textarea id="cf-message" name="message" rows="5" required minlength="10" maxlength="2000"></textarea>
+              <p class="err" id="cf-message-err"></p>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="cf-website">Leave this empty</label>
+              <input id="cf-website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <button class="btn primary" type="submit" id="cf-submit">Send message</button>
+            <p class="form-status" id="cf-status" role="status"></p>
+          </form>
+
+          <aside class="panel contact-side reveal">
+            <h3>Prefer code?</h3>
+            <p class="fine">The form is a plain JSON API. This works too:</p>
+            <pre class="mono code"><span class="c">$</span> curl -X POST <span class="s" id="curl-host">https://this-site</span>/api/contact \
+  -H <span class="s">"content-type: application/json"</span> \
+  -d <span class="s">'{"name":"Ada","email":"ada@example.com",
+       "topic":"website","message":"Hi Uttam..."}'</span></pre>
+            <h3>Elsewhere</h3>
+            <ul class="links" id="links"></ul>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer mono">
+      <p>Built with TypeScript, Fastify and SQLite. Self-hosted in Adelaide.</p>
+      <p><a href="https://github.com/cruttam7/my-website" rel="noopener">View source</a> · Press <kbd>⌘K</kbd> or <kbd>/</kbd> to navigate</p>
+    </footer>
+
+    <dialog class="palette" id="palette" aria-label="Command menu">
+      <form method="dialog" class="palette-inner">
+        <input id="palette-input" class="mono" placeholder="Type a command or section…" autocomplete="off" spellcheck="false" aria-label="Search commands" aria-controls="palette-list" />
+        <ul id="palette-list" role="listbox" aria-label="Commands"></ul>
+        <p class="palette-foot mono"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>↵</kbd> run <kbd>esc</kbd> close</p>
+      </form>
+    </dialog>
+
+    <dialog class="post-dialog" id="post-dialog" aria-labelledby="post-title">
+      <article>
+        <header>
+          <p class="kicker mono" id="post-meta"></p>
+          <h2 id="post-title"></h2>
+        </header>
+        <div id="post-body"></div>
+        <form method="dialog"><button class="btn ghost" type="submit">Close</button></form>
+      </article>
+    </dialog>
+  </body>
+</html>

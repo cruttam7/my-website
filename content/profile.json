@@ -1,0 +1,29 @@
+{
+  "name": "Uttam Dhakal",
+  "role": "Software engineer",
+  "location": "Adelaide, South Australia",
+  "headline": "I build practical software for real-world problems.",
+  "intro": "IT graduate from Federation University. I build websites, APIs and automations, and I host my own work on a home server. Years of frontline care work taught me to design for real people who are busy and under pressure.",
+  "links": {
+    "github": "https://github.com/cruttam7",
+    "linkedin": "https://www.linkedin.com/in/uttam-dhakal-04b721243/"
+  },
+  "stack": [
+    { "group": "Languages", "items": ["TypeScript", "JavaScript", "HTML", "CSS", "SQL", "Python"] },
+    { "group": "Backend", "items": ["Node.js", "Fastify", "REST APIs", "SQLite", "Google Apps Script"] },
+    { "group": "Frontend", "items": ["Vite", "Responsive design", "Accessibility", "Canvas animation"] },
+    { "group": "Ops", "items": ["Git", "GitHub Actions", "Windows Server tasks", "Cloudflare Tunnel", "Testing with Vitest"] }
+  ],
+  "services": [
+    { "title": "Business websites", "body": "Fast, mobile-friendly sites for local businesses, with a contact or enquiry form that actually reaches you." },
+    { "title": "Booking and forms", "body": "Simple online forms and request flows that replace phone tag and paper." },
+    { "title": "Automations", "body": "Small tools that watch, sort or post things for you on a schedule, so the repetitive work disappears." },
+    { "title": "Care and admin tools", "body": "Practical helpers shaped by years working in aged care, where every minute of admin counts." }
+  ],
+  "timeline": [
+    { "period": "2026", "title": "Home server and automation projects", "body": "Built and self-hosted ClipForge, a shift monitor and this platform." },
+    { "period": "2022 – 2025", "title": "Bachelor of Information Technology", "body": "Federation University Australia." },
+    { "period": "2022 – now", "title": "Aged care and disability support", "body": "Frontline personal care work in Adelaide. Daily use of rostering and care systems shapes how I think about usable software." },
+    { "period": "2022", "title": "Certificate III in Individual Support", "body": "Ageing and disability." }
+  ]
+}

@@ -1,5 +1,68 @@
-# my-website
+# Uttam Dhakal · portfolio platform
+
+A self-hosted portfolio: a fast TypeScript front end and a small production-style API, built to run on a
+home server and to double as a working example of the systems I build for clients.
+
+**Highlights**
+
+- Interactive terminal (`help`, `projects`, `open <slug>`, `status`…) and a ⌘K / `/` command menu
+- Project case studies (problem → what I built → result → trade-off) with tag filters
+- Live system status panel and an in-page API explorer hitting real endpoints
+- Contact form backed by a validated, rate-limited JSON API that stores messages in SQLite
+- Light and dark themes, reduced-motion support, keyboard friendly, no tracking scripts
+- Works offline from bundled content when the API is unreachable
+
+**Stack:** TypeScript · Vite · Fastify · SQLite (`node:sqlite`) · zod · Vitest · GitHub Actions
+
+## Run it locally
+
+Requires Node.js 22.13 or newer.
+
+```bash
+npm ci
+npm run dev:api     # API on http://127.0.0.1:8787 (terminal 1)
+npm run dev:web     # site on http://localhost:5173, proxies /api (terminal 2)
+```
+
+Production build:
+
+```bash
+npm run check       # typecheck + tests + build
+npm start           # serves site + API on http://127.0.0.1:8787
+```
+
+## Scripts
+
+| Script | What it does |
+| --- | --- |
+| `dev:web` / `dev:api` | Dev servers with hot reload |
+| `build` | Builds the front end to `dist/web` and the server to `dist/server` |
+| `start` | Runs the built server (reads `.env` if present) |
+| `test` | Vitest: API, database and front-end unit tests |
+| `typecheck` | Strict TypeScript for both front end and server |
+| `check` | Everything CI runs |
+| `backup` | Consistent SQLite backup to `data/backups/` |
+
+## Configuration
+
+Copy `.env.example` to `.env`. Key settings: `PORT`, `HOST` (keep `127.0.0.1`), `DB_PATH`, `TRUST_PROXY`,
+`ADMIN_TOKEN` (enables the read-only inbox), `NOTIFY_WEBHOOK_URL` (optional new-message alert).
+
+## Editing the content
+
+All words on the site live in `content/`:
+
+- `profile.json`: intro, stack, services, timeline, links
+- `projects.json`: project case studies
+- `posts.json`: build-log notes
+
+The server validates these files at startup, so a mistake shows up immediately.
+
+## Docs
+
+- [Architecture and decisions](docs/ARCHITECTURE.md)
+- [Hosting on the home server for free](docs/HOSTING.md)
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+[MIT](LICENSE)

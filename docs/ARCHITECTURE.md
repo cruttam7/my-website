@@ -1,0 +1,54 @@
+# Architecture and decisions
+
+## Overview
+
+One TypeScript codebase, one Node.js process, one SQLite file.
+
+```
+web/            Vite front end (no framework): index.html, src/*.ts, styles.css
+server/         Fastify API + static file server
+  app.ts        builds the app (security headers, rate limits, routes, static files)
+  routes/       health, content (projects/posts/profile), contact, admin
+  db.ts         SQLite store with versioned migrations (node:sqlite)
+  content.ts    loads and validates content/*.json with zod at startup
+content/        projects.json, posts.json, profile.json: the site's words live here
+deploy/windows  scripts to run the site as a boot-time service on the home server
+docs/           this file and HOSTING.md
+```
+
+The front end paints instantly from content bundled at build time, then refreshes from the API.
+If the API is unreachable (for example on the GitHub Pages mirror) the site still works and says so.
+
+## API
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/api/health` | Status, uptime, runtime, database check. Not cached. |
+| GET | `/api/projects?tag=&featured=` | Projects with optional filters, plus the full tag list. |
+| GET | `/api/projects/:slug` | One project case study. |
+| GET | `/api/posts` | Build-log entries (no bodies). |
+| GET | `/api/posts/:slug` | One entry with its body. |
+| GET | `/api/profile` | Name, intro, stack, services, timeline, links. |
+| POST | `/api/contact` | `{ name, email, topic, message }` → `201 { ok, id }`. 5 per 10 min per IP. |
+| GET | `/api/admin/messages` | Read-only inbox. Bearer token. Exists only when `ADMIN_TOKEN` is set. |
+
+Errors are JSON: `{ "error": "validation_error", "message": "...", "fields": { "email": "..." } }`.
+
+## Decisions
+
+1. **No front-end framework.** The page is mostly content with a few interactive pieces. Vanilla TypeScript keeps
+   the JavaScript under 12 KB gzipped and there is nothing to upgrade every six months.
+2. **Fastify over Express.** Built-in schema-friendly design, fast, first-class TypeScript, `inject()` for tests without a network.
+3. **SQLite via `node:sqlite`.** No database server and no native module to compile on Windows. Backups are a file.
+   Trade-off: needs Node 22.13+, and the module is still marked experimental by Node.
+4. **Content in JSON, validated at startup.** Editing the site means editing a JSON file; a typo fails the boot
+   loudly instead of breaking a page silently.
+5. **Same origin for page and API.** No CORS, and the CSP can stay `default-src 'self'` with no inline scripts or styles.
+6. **Tunnel instead of port forwarding.** The home network is never opened; HTTPS comes free with the tunnel.
+7. **Honest content only.** No invented testimonials, awards or metrics. Every project is real.
+
+## What I would add next
+
+- Markdown for build-log posts once there are more than a handful.
+- A small authenticated admin page instead of reading the inbox with curl.
+- Uptime history stored in SQLite so the status panel can show the last 30 days.

@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "portfolio-platform",
+    "title": "Self-hosted portfolio platform",
+    "summary": "This website: a typed front end and a small production-style API, built to run on my own home server.",
+    "problem": "My old site was a set of static pages with placeholder text and no way for visitors to reach me without exposing my email.",
+    "solution": "Rebuilt it as one TypeScript codebase: a Vite front end, a Fastify API with validated contact submissions stored in SQLite, rate limiting, security headers and a live health endpoint.",
+    "result": "A fast, tested site that doubles as a working example of the kind of system I build for clients.",
+    "tradeoffs": "Chose SQLite over a hosted database so it runs on one machine with zero setup and backs up as a single file.",
+    "tags": ["TypeScript", "Node.js", "Fastify", "SQLite", "Vite", "CI"],
+    "status": "live",
+    "year": 2026,
+    "featured": true,
+    "repo": "https://github.com/cruttam7/my-website"
+  },
+  {
+    "slug": "clipforge",
+    "title": "ClipForge video pipeline",
+    "summary": "An automated pipeline that turns long football footage into short vertical videos, ready to publish.",
+    "problem": "Editing short-form clips by hand takes hours a week: finding moments, cutting, adding music and captions, then posting.",
+    "solution": "A scheduled job on my home server that assembles montages, syncs cuts to the beat of the music, adds keyword captions and hands the result to a publishing API.",
+    "result": "Posting runs on a schedule from the server with no manual editing.",
+    "tradeoffs": "Runs as a Windows scheduled task rather than in the cloud, to stay free and keep large video files local.",
+    "tags": ["Automation", "Video processing", "REST APIs", "Windows"],
+    "status": "running",
+    "year": 2026,
+    "featured": true
+  },
+  {
+    "slug": "shift-watch",
+    "title": "Shift availability monitor",
+    "summary": "A watcher that checks a workforce rostering portal for open shifts and sends an alert the moment one appears.",
+    "problem": "Open shifts are announced only inside a mobile app, and the notifications were unreliable.",
+    "solution": "A script that checks the portal on a schedule during set hours and sends an email alert when a matching shift is found.",
+    "result": "A working prototype that taught me how real-world sites push back on automation, including login flows and human checks.",
+    "tradeoffs": "Paused after the portal added a human check: respecting a site's rules matters more than forcing a workaround.",
+    "tags": ["Automation", "Google Apps Script", "Scheduling"],
+    "status": "paused",
+    "year": 2026,
+    "featured": true,
+    "repo": "https://github.com/cruttam7/shift-bot"
+  },
+  {
+    "slug": "home-server",
+    "title": "Always-on home server",
+    "summary": "A repurposed laptop running as a headless Windows server for my automations and this website.",
+    "problem": "Cloud hosting for small personal workloads adds monthly cost and another account to manage.",
+    "solution": "Set up a laptop to run unattended: scheduled tasks, remote management, and services that restart on boot.",
+    "result": "One low-cost machine now hosts several of my projects around the clock.",
+    "tradeoffs": "Home hosting depends on home power and internet, so anything public sits behind a tunnel rather than open router ports.",
+    "tags": ["Windows", "Self-hosting", "Networking"],
+    "status": "running",
+    "year": 2026,
+    "featured": false
+  }
+]
