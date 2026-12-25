@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact · Uttam Dhakal</title>
+    <meta name="description" content="Ask Uttam Dhakal about a website, online form or tool for your business." />
+    <meta name="theme-color" content="#1f46d8" />
+    <meta property="og:title" content="Contact · Uttam Dhakal" />
+    <meta property="og:description" content="Ask Uttam Dhakal about a website, online form or tool for your business." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://uttam-portfolio.tail5d8148.ts.net/contact.html" />
+    <meta property="og:image" content="https://uttam-portfolio.tail5d8148.ts.net/img/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script src="theme.js"></script>
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <!--header-->
+
+    <main id="main">
+      <section class="page-head">
+        <div class="wrap">
+          <h1>Let's talk about your project</h1>
+          <p class="lede">Tell me a little about what you need. There's no cost to ask.</p>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="wrap contact">
+          <div class="contact-intro">
+            <h2>What happens next</h2>
+            <ol class="next">
+              <li>I read your message and reply by email.</li>
+              <li>We talk about what you need.</li>
+              <li>I send you a plan and a price before any work starts.</li>
+            </ol>
+            <p class="contact-alt">You can also find me on <span id="links"></span>.</p>
+          </div>
+          <form class="card contact-form" id="contact-form" novalidate>
+            <div class="field">
+              <label for="cf-name">Your name</label>
+              <input id="cf-name" name="name" autocomplete="name" required minlength="2" maxlength="80" />
+              <p class="err" id="cf-name-err"></p>
+            </div>
+            <div class="field">
+              <label for="cf-email">Your email</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="120" />
+              <p class="err" id="cf-email-err"></p>
+            </div>
+            <div class="field">
+              <label for="cf-topic">What do you need?</label>
+              <select id="cf-topic" name="topic">
+                <option value="website">A website</option>
+                <option value="automation">A form or time-saving tool</option>
+                <option value="job">A job opportunity</option>
+                <option value="other">Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cf-message">Your message</label>
+              <textarea id="cf-message" name="message" rows="5" required minlength="10" maxlength="2000" placeholder="For example: I run a small café and need a simple website with our menu and opening hours."></textarea>
+              <p class="err" id="cf-message-err"></p>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="cf-website">Leave this empty</label>
+              <input id="cf-website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <button class="btn primary" type="submit" id="cf-submit">Send message</button>
+            <p class="form-status" id="cf-status" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!--footer-->
+  </body>
+</html>

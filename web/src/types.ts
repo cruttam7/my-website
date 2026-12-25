@@ -36,7 +36,9 @@ export interface Profile {
   links: Record<string, string>;
   stack: { group: string; items: string[] }[];
   services: { title: string; body: string }[];
-  timeline: { period: string; title: string; body: string }[];
+  experience: { period: string; title: string; org: string; type: string; body: string }[];
+  training: { title: string; body: string }[];
+  education: { period: string; title: string; org: string }[];
 }
 
 export interface Health {

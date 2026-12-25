@@ -16,8 +16,8 @@ deploy/windows  scripts to run the site as a boot-time service on the home serve
 docs/           this file and HOSTING.md
 ```
 
-The front end paints instantly from content bundled at build time, then refreshes from the API.
-If the API is unreachable (for example on the GitHub Pages mirror) the site still works and says so.
+The page uses content bundled at build time, so it shows without the API (only the contact form needs it).
+After editing `content/`, rebuild the front end.
 
 ## API
 
@@ -28,7 +28,7 @@ If the API is unreachable (for example on the GitHub Pages mirror) the site stil
 | GET | `/api/projects/:slug` | One project case study. |
 | GET | `/api/posts` | Build-log entries (no bodies). |
 | GET | `/api/posts/:slug` | One entry with its body. |
-| GET | `/api/profile` | Name, intro, stack, services, timeline, links. |
+| GET | `/api/profile` | Name, intro, stack, services, work history, education, links. |
 | POST | `/api/contact` | `{ name, email, topic, message }` → `201 { ok, id }`. 5 per 10 min per IP. |
 | GET | `/api/admin/messages` | Read-only inbox. Bearer token. Exists only when `ADMIN_TOKEN` is set. |
 

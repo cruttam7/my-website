@@ -5,140 +5,94 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Uttam Dhakal · Websites and tools for small businesses in Adelaide</title>
     <meta name="description" content="Uttam Dhakal builds simple websites, online forms and time-saving tools for small businesses and care providers in Adelaide." />
-    <meta name="theme-color" content="#fbfaf7" />
-    <meta property="og:title" content="Uttam Dhakal · Websites and tools for small businesses" />
-    <meta property="og:description" content="Simple websites, online forms and time-saving tools, made in Adelaide." />
+    <meta name="theme-color" content="#1f46d8" />
+    <meta property="og:title" content="Uttam Dhakal · Websites and tools for small businesses in Adelaide" />
+    <meta property="og:description" content="Uttam Dhakal builds simple websites, online forms and time-saving tools for small businesses and care providers in Adelaide." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="img/portrait.webp" />
+    <meta property="og:url" content="https://uttam-portfolio.tail5d8148.ts.net/" />
+    <meta property="og:image" content="https://uttam-portfolio.tail5d8148.ts.net/img/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script src="theme.js"></script>
     <script type="module" src="./src/main.ts"></script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-
-    <header class="nav" id="nav">
-      <div class="wrap nav-inner">
-        <a class="brand" href="#top">Uttam Dhakal</a>
-        <nav aria-label="Main">
-          <ul class="nav-links">
-            <li><a href="#services">Services</a></li>
-            <li><a href="#work">My work</a></li>
-            <li><a href="#about">About</a></li>
-          </ul>
-        </nav>
-        <a class="btn primary small" href="#contact">Get in touch</a>
-      </div>
-    </header>
+    <!--header-->
 
     <main id="main">
-      <section class="hero" id="top">
+      <section class="hero">
         <div class="wrap hero-inner">
           <div class="hero-copy">
-            <p class="eyebrow">Web developer in <span data-bind="location">Adelaide, South Australia</span></p>
-            <h1 data-bind="headline">Simple websites and tools for small businesses.</h1>
-            <p class="lede" data-bind="intro"></p>
-            <div class="cta">
-              <a class="btn primary" href="#contact" data-topic="website">Ask me about your project</a>
-              <a class="btn ghost" href="#work">See my work</a>
-            </div>
-            <ul class="facts" aria-label="About me in brief">
-              <li>Bachelor of IT, Federation University</li>
-              <li>Based in Adelaide</li>
-              <li>Background in aged care</li>
-            </ul>
+            <h1>What could your website look like?</h1>
+            <p class="lede">I'm Uttam. I make websites for small businesses in Adelaide. Type your business name and see a first idea.</p>
+            <form class="try" id="try">
+              <label for="biz">Your business name</label>
+              <input id="biz" maxlength="26" autocomplete="organization" placeholder="Your Business" enterkeyhint="done" />
+              <fieldset class="chips">
+                <legend>What do you do?</legend>
+                <label><input type="radio" name="trade" value="trade" checked /><span>Trades</span></label>
+                <label><input type="radio" name="trade" value="cafe" /><span>Café</span></label>
+                <label><input type="radio" name="trade" value="salon" /><span>Salon</span></label>
+                <label><input type="radio" name="trade" value="care" /><span>Care</span></label>
+              </fieldset>
+            </form>
           </div>
-          <figure class="hero-photo">
-            <img src="img/portrait.webp" srcset="img/portrait-sm.webp 320w, img/portrait.webp 640w" sizes="(max-width: 800px) 60vw, 360px" width="640" height="800" alt="Uttam Dhakal" fetchpriority="high" />
-          </figure>
+          <div class="stage">
+            <div class="frame" id="frame" data-screen="computer">
+              <div class="bar"><i></i><i></i><i></i></div>
+              <div class="sample" id="sample" role="img" aria-label="Sample website design with your business name"></div>
+            </div>
+            <div class="stage-foot">
+              <fieldset class="chips small">
+                <legend class="vh">Preview size</legend>
+                <label><input type="radio" name="screen" value="computer" checked /><span>Computer</span></label>
+                <label><input type="radio" name="screen" value="phone" /><span>Phone</span></label>
+              </fieldset>
+              <a class="btn pop" href="contact.html">Ask me to build it</a>
+            </div>
+            <p class="note">A quick sample. Yours would use your own photos, words and colours.</p>
+          </div>
         </div>
       </section>
 
-      <section class="section" id="services" aria-labelledby="services-title">
-        <div class="wrap">
-          <h2 id="services-title">How I can help</h2>
-          <p class="section-sub">For small businesses and teams who want something that works, is easy to use and doesn't cost a fortune to run.</p>
-          <div class="services" id="services-list"></div>
-        </div>
-      </section>
-
-      <section class="section alt" id="process" aria-labelledby="process-title">
-        <div class="wrap">
-          <h2 id="process-title">How it works</h2>
-          <ol class="steps">
-            <li><span class="step-num" aria-hidden="true">1</span><h3>We talk</h3><p>A short chat about your business and what is slowing you down.</p></li>
-            <li><span class="step-num" aria-hidden="true">2</span><h3>I show you a plan</h3><p>A simple plan and a draft you can click through, before any big work starts.</p></li>
-            <li><span class="step-num" aria-hidden="true">3</span><h3>I build it</h3><p>I build it and test it on phones and computers.</p></li>
-            <li><span class="step-num" aria-hidden="true">4</span><h3>It goes live</h3><p>Your site or tool goes live, and I help with small changes as you grow.</p></li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="section" id="work" aria-labelledby="work-title">
-        <div class="wrap">
-          <h2 id="work-title">My work</h2>
-          <p class="section-sub">Things I've built and run myself. Tap “More details” to see the problem, what I did and the result.</p>
-          <div class="projects" id="projects"></div>
-        </div>
-      </section>
-
-      <section class="section alt" id="about" aria-labelledby="about-title">
-        <div class="wrap about">
+      <section class="section meet">
+        <div class="wrap meet-inner">
+          <img src="img/uttam.webp" srcset="img/uttam-sm.webp 440w, img/uttam.webp 880w" sizes="(max-width: 800px) 92vw, 460px" width="880" height="1100" alt="Uttam Dhakal" loading="lazy" />
           <div>
-            <h2 id="about-title">About me</h2>
-            <p class="about-text">I studied IT at Federation University, and I've spent the last few years working in aged and disability care in Adelaide. Using care and rostering systems every day showed me how much time bad software wastes. Now I build software that is simple, reliable and made for busy people.</p>
+            <h2>I work in care. I think websites should care too.</h2>
+            <p>Since 2022 I've looked after people in aged and disability care. It taught me to listen first, keep things simple and turn up when I say I will.</p>
+            <p>I also have a Bachelor of IT. Now I put the two together and make websites that anyone can use.</p>
+            <p class="more"><a href="about.html">More about me</a></p>
           </div>
-          <ol class="timeline" id="timeline"></ol>
         </div>
       </section>
 
-      <section class="section" id="contact" aria-labelledby="contact-title">
-        <div class="wrap contact">
-          <div class="contact-intro">
-            <h2 id="contact-title">Let's talk about your project</h2>
-            <p class="section-sub">Tell me a little about what you need. There's no cost to ask, and I'll reply by email.</p>
-            <p class="contact-alt">You can also find me on <span id="links"></span>.</p>
-          </div>
-          <form class="card contact-form" id="contact-form" novalidate>
-            <div class="field">
-              <label for="cf-name">Your name</label>
-              <input id="cf-name" name="name" autocomplete="name" required minlength="2" maxlength="80" />
-              <p class="err" id="cf-name-err"></p>
-            </div>
-            <div class="field">
-              <label for="cf-email">Your email</label>
-              <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="120" />
-              <p class="err" id="cf-email-err"></p>
-            </div>
-            <div class="field">
-              <label for="cf-topic">What do you need?</label>
-              <select id="cf-topic" name="topic">
-                <option value="website">A website</option>
-                <option value="automation">A form or time-saving tool</option>
-                <option value="job">A job opportunity</option>
-                <option value="other">Something else</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="cf-message">Your message</label>
-              <textarea id="cf-message" name="message" rows="5" required minlength="10" maxlength="2000" placeholder="For example: I run a small café and need a simple website with our menu and opening hours."></textarea>
-              <p class="err" id="cf-message-err"></p>
-            </div>
-            <div class="hp" aria-hidden="true">
-              <label for="cf-website">Leave this empty</label>
-              <input id="cf-website" name="website" tabindex="-1" autocomplete="off" />
-            </div>
-            <button class="btn primary" type="submit" id="cf-submit">Send message</button>
-            <p class="form-status" id="cf-status" role="status"></p>
-          </form>
+      <section class="section">
+        <div class="wrap">
+          <h2>What I can make for you</h2>
+          <div class="rows" id="services-list"></div>
+          <p class="more"><a href="services.html">How it works</a></p>
+        </div>
+      </section>
+
+      <section class="section tint">
+        <div class="wrap">
+          <h2>Things I run today</h2>
+          <div class="projects" id="projects" data-view="short"></div>
+          <p class="more"><a href="work.html">See all my work</a></p>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="wrap">
+          <h2>Got a business? Let’s give it a home.</h2>
+          <p>Tell me what you need. There's no cost to ask.</p>
+          <a class="btn pop" href="contact.html">Get in touch</a>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="wrap footer-inner">
-        <p>© <span id="year">2026</span> Uttam Dhakal · Adelaide, South Australia</p>
-        <p><a href="https://github.com/cruttam7/my-website" rel="noopener">For developers: see how this site is built</a></p>
-      </div>
-    </footer>
+    <!--footer-->
   </body>
 </html>

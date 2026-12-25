@@ -1,4 +1,5 @@
 import { ApiError, api } from "./api";
+import { savedIdea } from "./preview";
 import { $ } from "./util";
 
 type Field = "name" | "email" | "message";
@@ -16,15 +17,9 @@ export function initContact(): void {
   if (!form) return;
   const status = $("#cf-status")!;
   const submit = $<HTMLButtonElement>("#cf-submit")!;
-  const topic = $<HTMLSelectElement>("#cf-topic")!;
 
-  // Buttons like "Ask me about your project" preset the topic.
-  document.querySelectorAll<HTMLElement>("[data-topic]").forEach((el) =>
-    el.addEventListener("click", () => {
-      topic.value = el.dataset.topic ?? "other";
-      setTimeout(() => $<HTMLInputElement>("#cf-name")?.focus({ preventScroll: true }), 500);
-    }),
-  );
+  const message = $<HTMLTextAreaElement>("#cf-message");
+  if (message && !message.value) message.value = savedIdea();
 
   const showErrors = (errors: Partial<Record<string, string>>) => {
     for (const f of ["name", "email", "message"] as Field[]) {

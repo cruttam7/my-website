@@ -5,12 +5,11 @@ home server and to double as a working example of the systems I build for client
 
 **Highlights**
 
-- Interactive terminal (`help`, `projects`, `open <slug>`, `status`…) and a ⌘K / `/` command menu
-- Project case studies (problem → what I built → result → trade-off) with tag filters
-- Live system status panel and an in-page API explorer hitting real endpoints
+- Five pages: Home, My work, Services, About and Contact, sharing one header and footer (`web/partials/`)
+- Live preview on the home page: type a business name, pick a trade, and a sample website appears in that style (`web/src/preview.ts`)
+- Project case studies (problem, what I did, result)
 - Contact form backed by a validated, rate-limited JSON API that stores messages in SQLite
-- Light and dark themes, reduced-motion support, keyboard friendly, no tracking scripts
-- Works offline from bundled content when the API is unreachable
+- Works on phones, keyboard friendly, no tracking scripts
 
 **Stack:** TypeScript · Vite · Fastify · SQLite (`node:sqlite`) · zod · Vitest · GitHub Actions
 
@@ -52,7 +51,7 @@ Copy `.env.example` to `.env`. Key settings: `PORT`, `HOST` (keep `127.0.0.1`), 
 
 All words on the site live in `content/`:
 
-- `profile.json`: intro, stack, services, timeline, links
+- `profile.json`: intro, stack, services, work history, training projects, education, links
 - `projects.json`: project case studies
 - `posts.json`: build-log notes
 

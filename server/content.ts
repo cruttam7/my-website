@@ -35,7 +35,11 @@ export const ProfileSchema = z.object({
   links: z.record(z.string(), z.url()),
   stack: z.array(z.object({ group: z.string(), items: z.array(z.string()) })),
   services: z.array(z.object({ title: z.string(), body: z.string() })),
-  timeline: z.array(z.object({ period: z.string(), title: z.string(), body: z.string() })),
+  experience: z.array(
+    z.object({ period: z.string(), title: z.string(), org: z.string(), type: z.string(), body: z.string() }),
+  ),
+  training: z.array(z.object({ title: z.string(), body: z.string() })),
+  education: z.array(z.object({ period: z.string(), title: z.string(), org: z.string() })),
 });
 
 export type Project = z.infer<typeof ProjectSchema>;

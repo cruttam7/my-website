@@ -2,12 +2,19 @@
   {
     "slug": "portfolio-platform",
     "title": "This website",
-    "summary": "Designed, built and hosted by me. It works well on phones and has a contact form that sends messages straight to me while keeping spam out.",
+    "summary": "My own website, running on my own server at home. It works well on phones and has a contact form with spam protection.",
     "problem": "My old website was a few unfinished pages, and there was no safe way for people to contact me without putting my email address online.",
     "solution": "I rebuilt it from scratch with a contact form that checks each message, blocks spam and stores messages safely. It runs on my own computer at home.",
     "result": "A fast, tested website that costs nothing to host and shows the kind of work I can do for clients.",
     "tradeoffs": "Chose SQLite over a hosted database so it runs on one machine with zero setup and backs up as a single file.",
-    "tags": ["TypeScript", "Node.js", "Fastify", "SQLite", "Vite", "CI"],
+    "tags": [
+      "TypeScript",
+      "Node.js",
+      "Fastify",
+      "SQLite",
+      "Vite",
+      "CI"
+    ],
     "status": "live",
     "year": 2026,
     "featured": true,
@@ -21,7 +28,12 @@
     "solution": "A tool that runs on a schedule, picks the moments, cuts them in time with the music, adds captions and sends the finished video off for posting.",
     "result": "New videos are made and posted on a schedule, with no editing by hand.",
     "tradeoffs": "Runs as a Windows scheduled task rather than in the cloud, to stay free and keep large video files local.",
-    "tags": ["Automation", "Video processing", "REST APIs", "Windows"],
+    "tags": [
+      "Automation",
+      "Video processing",
+      "REST APIs",
+      "Windows"
+    ],
     "status": "running",
     "year": 2026,
     "featured": true
@@ -34,7 +46,11 @@
     "solution": "I set up a laptop to run on its own: it starts my projects when it turns on and restarts them if anything stops.",
     "result": "One low-cost machine now runs several of my projects day and night.",
     "tradeoffs": "Home hosting depends on home power and internet, so anything public sits behind a tunnel rather than open router ports.",
-    "tags": ["Windows", "Self-hosting", "Networking"],
+    "tags": [
+      "Windows",
+      "Self-hosting",
+      "Networking"
+    ],
     "status": "running",
     "year": 2026,
     "featured": true
@@ -47,7 +63,11 @@
     "solution": "A small tool that checked for open shifts during set hours and emailed me when a suitable one came up.",
     "result": "It worked, and I stopped it when the roster website asked users to prove they were human. Following a website's rules matters more than getting around them.",
     "tradeoffs": "Paused after the portal added a human check: respecting a site's rules matters more than forcing a workaround.",
-    "tags": ["Automation", "Google Apps Script", "Scheduling"],
+    "tags": [
+      "Automation",
+      "Google Apps Script",
+      "Scheduling"
+    ],
     "status": "paused",
     "year": 2026,
     "featured": false,

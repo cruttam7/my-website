@@ -1,17 +1,6 @@
 import type { Profile, Project } from "./types";
 import { $, html, raw } from "./util";
 
-const ICONS = [
-  // Website: a browser window
-  '<path d="M3 5h18v14H3z"/><path d="M3 9h18"/><circle cx="6" cy="7" r=".6"/><circle cx="8.5" cy="7" r=".6"/>',
-  // Forms: a clipboard with lines
-  '<path d="M8 4h8v3H8z"/><path d="M6 6H5v15h14V6h-1"/><path d="M8 12h8M8 16h5"/>',
-  // Tools: a clock
-  '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
-  // Care: a heart
-  '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-];
-
 const STATUS_LABEL: Record<Project["status"], string> = {
   live: "Live now",
   running: "Running now",
@@ -19,28 +8,32 @@ const STATUS_LABEL: Record<Project["status"], string> = {
   building: "In progress",
 };
 
-function projectCard(p: Project): string {
+function projectCard(p: Project, short: boolean): string {
+  const details = html`
+      <dl class="case">
+        <div><dt>The problem</dt><dd>${p.problem}</dd></div>
+        <div><dt>What I did</dt><dd>${p.solution}</dd></div>
+        <div><dt>The result</dt><dd>${p.result}</dd></div>
+      </dl>`;
   return html`
-    <article class="card project" id="project-${p.slug}">
+    <article class="project" id="${p.slug}">
       <p class="status status-${p.status}">${STATUS_LABEL[p.status]}</p>
-      <h3>${p.title}</h3>
-      <p>${p.summary}</p>
-      <details>
-        <summary>More details</summary>
-        <dl class="case">
-          <dt>The problem</dt><dd>${p.problem}</dd>
-          <dt>What I did</dt><dd>${p.solution}</dd>
-          <dt>The result</dt><dd>${p.result}</dd>
-        </dl>
-      </details>
+      <h3>${raw(short ? html`<a href="work.html#${p.slug}">${p.title}</a>` : html`${p.title}`)}</h3>
+      <p>${p.summary}</p>${raw(short ? "" : details)}
     </article>`;
 }
 
+/** The home page shows featured projects only; the work page shows every case study in full. */
 export function renderProjects(projects: Project[]): void {
   const grid = $("#projects");
   if (!grid) return;
-  const sorted = [...projects].sort((a, b) => Number(b.featured) - Number(a.featured) || b.year - a.year);
-  grid.innerHTML = sorted.map(projectCard).join("");
+  const short = grid.dataset.view === "short";
+  const shown = projects
+    .filter((p) => !short || p.featured)
+    .sort((a, b) => Number(b.featured) - Number(a.featured) || b.year - a.year);
+  grid.innerHTML = shown.map((p) => projectCard(p, short)).join("");
+  // Cards are added after load, so jump to a linked project once it exists.
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
 export function renderProfile(profile: Profile): void {
@@ -54,9 +47,8 @@ export function renderProfile(profile: Profile): void {
   if (services) {
     services.innerHTML = profile.services
       .map(
-        (s, i) => html`
-          <article class="card service">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${raw(ICONS[i % ICONS.length]!)}</svg>
+        (s) => html`
+          <article class="row">
             <h3>${s.title}</h3>
             <p>${s.body}</p>
           </article>`,
@@ -64,17 +56,41 @@ export function renderProfile(profile: Profile): void {
       .join("");
   }
 
-  const timeline = $("#timeline");
-  if (timeline) {
-    timeline.innerHTML = profile.timeline
+  const experience = $("#experience-list");
+  if (experience) {
+    experience.innerHTML = profile.experience
       .map(
-        (t) => html`
-          <li>
-            <span class="when">${t.period}</span>
-            <h3>${t.title}</h3>
-            <p>${t.body}</p>
+        (j) => html`
+          <li class="job">
+            <p class="when">${j.period}</p>
+            <div>
+              <h3>${j.title}</h3>
+              <p class="org">${j.org} · ${j.type}</p>
+              <p>${j.body}</p>
+            </div>
           </li>`,
       )
+      .join("");
+  }
+
+  const education = $("#education-list");
+  if (education) {
+    education.innerHTML = profile.education
+      .map((e) => html`<li><h4>${e.title}</h4><p>${e.org}, ${e.period}</p></li>`)
+      .join("");
+  }
+
+  const skills = $("#skills-list");
+  if (skills) {
+    skills.innerHTML = profile.stack
+      .map((g) => html`<div class="row"><h3>${g.group}</h3><p>${g.items.join(", ")}</p></div>`)
+      .join("");
+  }
+
+  const training = $("#training-list");
+  if (training) {
+    training.innerHTML = profile.training
+      .map((t) => html`<div class="row"><h3>${t.title}</h3><p>${t.body}</p></div>`)
       .join("");
   }
 
