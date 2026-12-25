@@ -16,15 +16,9 @@ export function initContact(): void {
   if (!form) return;
   const status = $("#cf-status")!;
   const submit = $<HTMLButtonElement>("#cf-submit")!;
-  const message = $<HTMLTextAreaElement>("#cf-message")!;
-  const count = $("#cf-count")!;
   const topic = $<HTMLSelectElement>("#cf-topic")!;
 
-  message.addEventListener("input", () => {
-    count.textContent = `${message.value.length} / 2000`;
-  });
-
-  // "Start a project" style buttons preset the topic.
+  // Buttons like "Ask me about your project" preset the topic.
   document.querySelectorAll<HTMLElement>("[data-topic]").forEach((el) =>
     el.addEventListener("click", () => {
       topic.value = el.dataset.topic ?? "other";
@@ -60,25 +54,21 @@ export function initContact(): void {
     try {
       await api.contact(data);
       form.reset();
-      count.textContent = "0 / 2000";
       status.dataset.state = "ok";
-      status.textContent = "Thanks, your message arrived safely. I'll be in touch.";
+      status.textContent = "Thanks! Your message has been sent. I'll reply by email.";
     } catch (err) {
       status.dataset.state = "error";
       if (err instanceof ApiError && err.status === 400) {
         showErrors((err.body.fields as Record<string, string>) ?? {});
-        status.textContent = "Some fields need attention.";
+        status.textContent = "Please check the fields above.";
       } else if (err instanceof ApiError && err.status === 429) {
-        status.textContent = "That's a lot of messages in a short time. Please try again in a few minutes.";
+        status.textContent = "Too many messages in a short time. Please try again in a few minutes.";
       } else {
-        status.textContent = "The server can't be reached right now. Please try again later, or find me on LinkedIn.";
+        status.textContent = "Sorry, the message couldn't be sent right now. Please try again later, or contact me on LinkedIn.";
       }
     } finally {
       submit.disabled = false;
       submit.textContent = "Send message";
     }
   });
-
-  const host = $("#curl-host");
-  if (host && location.protocol.startsWith("http")) host.textContent = location.origin;
 }
