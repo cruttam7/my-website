@@ -36,6 +36,7 @@ const MIGRATIONS: string[] = [
      updated_at INTEGER NOT NULL
    );
    CREATE INDEX IF NOT EXISTS idx_demo_rooms_updated ON demo_rooms(updated_at);`,
+  `ALTER TABLE messages ADD COLUMN emailed_at TEXT;`,
 ];
 
 export class Store {
@@ -78,6 +79,20 @@ export class Store {
          FROM messages ORDER BY id DESC LIMIT ?`,
       )
       .all(limit) as unknown as ContactMessage[];
+  }
+
+  /** The oldest message that hasn't been emailed, ignoring anything from before `since`. */
+  nextUnsent(since: number): ContactMessage | undefined {
+    return this.db
+      .prepare(
+        `SELECT id, name, email, topic, message, created_at AS createdAt
+         FROM messages WHERE emailed_at IS NULL AND created_at >= ? ORDER BY id LIMIT 1`,
+      )
+      .get(new Date(since).toISOString()) as ContactMessage | undefined;
+  }
+
+  markSent(id: number): void {
+    this.db.prepare("UPDATE messages SET emailed_at = ? WHERE id = ?").run(new Date().toISOString(), id);
   }
 
   countMessages(): number {

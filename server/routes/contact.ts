@@ -1,5 +1,6 @@
 import type { FastifyPluginAsync } from "fastify";
 import { z } from "zod";
+import { Emailer } from "../email.js";
 import { notifyNewMessage } from "../notify.js";
 
 export const TOPICS = ["website", "automation", "job", "other"] as const;
@@ -14,6 +15,12 @@ export const ContactSchema = z.object({
 });
 
 export const contactRoutes: FastifyPluginAsync = async (app) => {
+  const emailer = new Emailer(app.store, app.config.emailSettings, app.config.siteUrl, app.log);
+  app.addHook("onListen", async () => void emailer.sendWaiting());
+  const retry = setInterval(() => void emailer.sendWaiting(), 60 * 60 * 1000);
+  retry.unref();
+  app.addHook("onClose", async () => clearInterval(retry));
+
   app.post(
     "/contact",
     {
@@ -43,6 +50,7 @@ export const contactRoutes: FastifyPluginAsync = async (app) => {
       const id = app.store.insertMessage({ ...msg, ipHash: app.hashIp(req.ip) });
       req.log.info({ id, topic: msg.topic }, "contact message stored");
       void notifyNewMessage(app.config.notifyWebhookUrl, req.log, { id, name: msg.name, topic: msg.topic });
+      void emailer.sendWaiting();
       return reply.status(201).send({ ok: true, id });
     },
   );

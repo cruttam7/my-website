@@ -392,3 +392,5 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .demo-card span { margin: 0 16px 18px; padding-top: 12px; }
   .share-box { flex-direction: column; align-items: flex-start; }
 }
+
+.contact-form .form-note { margin: 16px 0 0; font-size: 0.95rem; color: var(--muted); }

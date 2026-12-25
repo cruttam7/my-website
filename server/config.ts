@@ -16,6 +16,9 @@ export interface Config {
   webDir: string;
   adminToken?: string;
   notifyWebhookUrl?: string;
+  /** Holds the address contact messages are emailed to. See email.ts. */
+  emailSettings: string;
+  siteUrl: string;
   serverLabel: string;
   trustProxy: boolean;
   logLevel: string;
@@ -36,6 +39,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     webDir: env.WEB_DIR ?? path.join(ROOT, "dist", "web"),
     adminToken: env.ADMIN_TOKEN && env.ADMIN_TOKEN.length >= 24 ? env.ADMIN_TOKEN : undefined,
     notifyWebhookUrl: env.NOTIFY_WEBHOOK_URL || undefined,
+    emailSettings: env.EMAIL_SETTINGS ?? path.join(ROOT, "data", "email.json"),
+    siteUrl: env.SITE_URL ?? "https://uttam-portfolio.tail5d8148.ts.net",
     serverLabel: env.SERVER_LABEL ?? "home-server",
     trustProxy: env.TRUST_PROXY === "true",
     logLevel: env.LOG_LEVEL ?? "info",

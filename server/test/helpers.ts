@@ -8,6 +8,7 @@ export const ADMIN_TOKEN = "test-admin-token-0123456789abcdef";
 export async function makeApp(env: Record<string, string> = {}) {
   const config = loadConfig({
     CONTENT_DIR: path.join(ROOT, "content"),
+    EMAIL_SETTINGS: path.join(ROOT, "does-not-exist.json"),
     WEB_DIR: path.join(ROOT, "does-not-exist"),
     ...env,
   });

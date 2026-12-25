@@ -57,6 +57,7 @@ costs nothing, and **no router ports are opened**.
 | --- | --- |
 | Update to the latest code | `powershell -File deploy\windows\update.ps1` (pulls, tests, backs up, restarts) |
 | Restart the site | Double-click `Restart website.bat`, or change `data\restart.txt` |
+| Email me contact messages | Put `{"to": "you@example.com"}` in `data\email.json`, then tap Activate in the first email. No restart needed. |
 | See logs | `logs\server.log` |
 | Read contact messages | `curl -H "Authorization: Bearer <ADMIN_TOKEN>" http://127.0.0.1:8787/api/admin/messages` |
 | Manual backup | `npm run backup` (writes `data\backups\site-YYYY-MM-DD.db`, keeps 14) |
