@@ -103,6 +103,10 @@ export async function buildApp({ config, store, logger = true }: BuildOptions): 
         } else {
           res.header("cache-control", "public, max-age=300");
         }
+        // Public images (like the email-signature photo) may be shown on other sites and in email.
+        if (filePath.includes(`${path.sep}img${path.sep}`)) {
+          res.header("cross-origin-resource-policy", "cross-origin");
+        }
       },
     });
     // The built 404 page uses relative asset paths (so it also works on GitHub Pages).
