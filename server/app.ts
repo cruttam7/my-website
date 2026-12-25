@@ -11,6 +11,7 @@ import { Store } from "./db.js";
 import { healthRoutes } from "./routes/health.js";
 import { contentRoutes } from "./routes/content.js";
 import { contactRoutes } from "./routes/contact.js";
+import { demoRoutes } from "./routes/demo.js";
 import { adminRoutes } from "./routes/admin.js";
 
 declare module "fastify" {
@@ -66,7 +67,7 @@ export async function buildApp({ config, store, logger = true }: BuildOptions): 
     crossOriginEmbedderPolicy: false,
   });
 
-  await app.register(rateLimit, { global: true, max: 120, timeWindow: "1 minute" });
+  await app.register(rateLimit, { global: true, max: 300, timeWindow: "1 minute" });
 
   app.setErrorHandler((err: Error & { statusCode?: number }, req, reply) => {
     const status = err.statusCode ?? 500;
@@ -82,6 +83,7 @@ export async function buildApp({ config, store, logger = true }: BuildOptions): 
       await api.register(healthRoutes);
       await api.register(contentRoutes);
       await api.register(contactRoutes);
+      await api.register(demoRoutes);
       await api.register(adminRoutes);
       api.setNotFoundHandler((_req, reply) => {
         reply.status(404).send({ error: "not_found", message: "No such API route." });

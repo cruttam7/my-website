@@ -5,8 +5,9 @@ home server and to double as a working example of the systems I build for client
 
 **Highlights**
 
-- Five pages: Home, My work, Services, About and Contact, sharing one header and footer (`web/partials/`)
+- Separate pages for Home, Demos, Work, Services, About and Contact, sharing one header and footer (`web/partials/`)
 - Live preview on the home page: type a business name, pick a trade, and a sample website appears in that style (`web/src/preview.ts`)
+- Four working demos (café orders, salon bookings, tradie quotes, care updates): private rooms in SQLite, live updates over server-sent events, QR code for a second screen
 - Project case studies (problem, what I did, result)
 - Contact form backed by a validated, rate-limited JSON API that stores messages in SQLite
 - Works on phones, keyboard friendly, no tracking scripts

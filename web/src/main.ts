@@ -2,7 +2,7 @@ import "./styles.css";
 import { api, fallback } from "./api";
 import { initContact } from "./contact";
 import { renderProfile, renderProjects } from "./render";
-import { initPreview } from "./preview";
+import { drawArt, initPreview } from "./preview";
 import { $, formatUptime } from "./util";
 
 function initNav() {
@@ -33,6 +33,7 @@ function boot() {
   if (year) year.textContent = String(new Date().getFullYear());
 
   initNav();
+  drawArt();
   initPreview();
   initContact();
   void showServer();

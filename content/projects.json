@@ -21,6 +21,24 @@
     "repo": "https://github.com/cruttam7/my-website"
   },
   {
+    "slug": "working-demos",
+    "title": "Four working demos",
+    "summary": "Café ordering, salon bookings, tradie quotes and care visit updates. Each has a customer side and an owner side that change together.",
+    "problem": "A picture of a website doesn't show a business owner how it would help them.",
+    "solution": "Small working systems with a shared set of rules, a database and live updates between screens. The salon one checks each time again as it saves, so nobody is double-booked.",
+    "result": "Anyone can try them in a minute, or use their phone as the second screen.",
+    "tradeoffs": "Rooms are private and deleted after a day, so nothing typed in a demo is kept.",
+    "tags": [
+      "TypeScript",
+      "Fastify",
+      "SQLite",
+      "Server-sent events"
+    ],
+    "status": "live",
+    "year": 2026,
+    "featured": true
+  },
+  {
     "slug": "clipforge",
     "title": "Automatic video clips",
     "summary": "Turns long football videos into short clips for social media, with music and captions added automatically.",
@@ -53,7 +71,7 @@
     ],
     "status": "running",
     "year": 2026,
-    "featured": true
+    "featured": false
   },
   {
     "slug": "shift-watch",

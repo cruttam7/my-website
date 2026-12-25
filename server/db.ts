@@ -30,6 +30,12 @@ const MIGRATIONS: string[] = [
      created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
    );
    CREATE INDEX IF NOT EXISTS idx_messages_created ON messages(created_at);`,
+  `CREATE TABLE IF NOT EXISTS demo_rooms (
+     id TEXT PRIMARY KEY,
+     state TEXT NOT NULL,
+     updated_at INTEGER NOT NULL
+   );
+   CREATE INDEX IF NOT EXISTS idx_demo_rooms_updated ON demo_rooms(updated_at);`,
 ];
 
 export class Store {
@@ -76,6 +82,24 @@ export class Store {
 
   countMessages(): number {
     return (this.db.prepare("SELECT COUNT(*) AS n FROM messages").get() as { n: number }).n;
+  }
+
+  saveDemo(id: string, state: string): void {
+    this.db
+      .prepare(
+        `INSERT INTO demo_rooms (id, state, updated_at) VALUES (?, ?, ?)
+         ON CONFLICT(id) DO UPDATE SET state = excluded.state, updated_at = excluded.updated_at`,
+      )
+      .run(id, state, Date.now());
+  }
+
+  getDemo(id: string): string | undefined {
+    const row = this.db.prepare("SELECT state FROM demo_rooms WHERE id = ?").get(id) as { state: string } | undefined;
+    return row?.state;
+  }
+
+  deleteDemosBefore(time: number): number {
+    return Number(this.db.prepare("DELETE FROM demo_rooms WHERE updated_at < ?").run(time).changes);
   }
 
   ping(): boolean {

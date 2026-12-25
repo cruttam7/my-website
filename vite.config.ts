@@ -12,7 +12,7 @@ function partials(): Plugin {
       order: "pre",
       handler(html, ctx) {
         const file = ctx.path.split("/").pop() || "index.html";
-        const href = file === "index.html" ? "./" : file;
+        const href = file === "index.html" ? "./" : file.startsWith("demo-") ? "demos.html" : file;
         const header = readFileSync(web("partials/header.html"), "utf8").replace(
           `<li><a href="${href}">`,
           `<li><a href="${href}" aria-current="page">`,
@@ -40,6 +40,11 @@ export default defineConfig({
       input: {
         main: web("index.html"),
         work: web("work.html"),
+        demos: web("demos.html"),
+        demoCafe: web("demo-cafe.html"),
+        demoSalon: web("demo-salon.html"),
+        demoTrades: web("demo-trades.html"),
+        demoCare: web("demo-care.html"),
         services: web("services.html"),
         about: web("about.html"),
         contact: web("contact.html"),

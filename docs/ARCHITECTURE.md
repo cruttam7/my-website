@@ -29,6 +29,10 @@ After editing `content/`, rebuild the front end.
 | GET | `/api/posts` | Build-log entries (no bodies). |
 | GET | `/api/posts/:slug` | One entry with its body. |
 | GET | `/api/profile` | Name, intro, stack, services, work history, education, links. |
+| POST | `/api/demo/:kind` | Starts a private demo room (`cafe`, `salon`, `trade`, `care`). |
+| GET | `/api/demo/rooms/:room` | The room as it is now. |
+| POST | `/api/demo/rooms/:room/actions` | One action. `409` with a plain message if it isn't allowed. |
+| GET | `/api/demo/rooms/:room/live` | Server-sent events: every change, straight away. |
 | POST | `/api/contact` | `{ name, email, topic, message }` → `201 { ok, id }`. 5 per 10 min per IP. |
 | GET | `/api/admin/messages` | Read-only inbox. Bearer token. Exists only when `ADMIN_TOKEN` is set. |
 
@@ -46,6 +50,9 @@ Errors are JSON: `{ "error": "validation_error", "message": "...", "fields": { "
 5. **Same origin for page and API.** No CORS, and the CSP can stay `default-src 'self'` with no inline scripts or styles.
 6. **Tunnel instead of port forwarding.** The home network is never opened; HTTPS comes free with the tunnel.
 7. **Honest content only.** No invented testimonials, awards or metrics. Every project is real.
+
+8. **One set of demo rules** (`server/demo/logic.ts`) used by both the server and the browser. The server checks every action;
+   if it can't be reached, the same rules run in the browser so a demo never looks broken.
 
 ## What I would add next
 

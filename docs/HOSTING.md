@@ -56,6 +56,7 @@ costs nothing, and **no router ports are opened**.
 | Task | Command |
 | --- | --- |
 | Update to the latest code | `powershell -File deploy\windows\update.ps1` (pulls, tests, backs up, restarts) |
+| Restart the site | Double-click `Restart website.bat`, or change `data\restart.txt` |
 | See logs | `logs\server.log` |
 | Read contact messages | `curl -H "Authorization: Bearer <ADMIN_TOKEN>" http://127.0.0.1:8787/api/admin/messages` |
 | Manual backup | `npm run backup` (writes `data\backups\site-YYYY-MM-DD.db`, keeps 14) |

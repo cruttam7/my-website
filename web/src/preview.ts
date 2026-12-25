@@ -71,7 +71,19 @@ export function ideaMessage(name: string, trade: string): string {
   return `Hi Uttam, my business is ${name} (${SAMPLES[trade].label}). I tried the preview on your site and I'd like to talk about a website.`;
 }
 
-export const savedIdea = () => ideaMessage(read("biz"), read("trade") || "trade");
+export function savedIdea(): string {
+  const demo = read("demo");
+  const tried = isTrade(demo) ? `Hi Uttam, I tried your ${SAMPLES[demo].label} demo and I'd like something like it for my business.` : "";
+  return ideaMessage(read("biz"), read("trade") || "trade") || tried;
+}
+
+/** Fills in the artwork on the demo cards. */
+export function drawArt(): void {
+  $$<SVGElement>("[data-art]").forEach((svg) => {
+    const kind = svg.dataset.art;
+    if (isTrade(kind)) svg.innerHTML = SAMPLES[kind].art;
+  });
+}
 
 export function initPreview(): void {
   const site = $("#sample");

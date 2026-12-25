@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-trade="care">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Care visit updates demo · Uttam Dhakal</title>
+    <meta name="description" content="A care worker ticks off the visit. The family sees it as it happens." />
+    <meta name="theme-color" content="#1f46d8" />
+    <meta property="og:title" content="Care visit updates demo · Uttam Dhakal" />
+    <meta property="og:description" content="A care worker ticks off the visit. The family sees it as it happens." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://uttam-portfolio.tail5d8148.ts.net/demo-care.html" />
+    <meta property="og:image" content="https://uttam-portfolio.tail5d8148.ts.net/img/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script type="module" src="./src/main.ts"></script>
+    <script type="module" src="./src/demo.ts"></script>
+  </head>
+  <body>
+    <!--header-->
+
+    <main id="main">
+      <section class="demo-head">
+        <div class="wrap">
+          <h1>Let the family know Mum is OK</h1>
+          <p class="lede">A care worker ticks off the visit. The family sees it as it happens.</p>
+        </div>
+      </section>
+
+      <section class="demo-area">
+        <div class="wrap">
+          <div class="demo" id="demo" data-kind="care" data-show="customer">
+            <div class="demo-tools">
+              <fieldset class="chips small demo-sides">
+                <legend class="vh">Which side to see</legend>
+                <label><input type="radio" name="side" value="customer" checked /><span>Family</span></label>
+                <label><input type="radio" name="side" value="owner" /><span>Care worker</span></label>
+              </fieldset>
+              <button type="button" class="tool" id="demo-share">Use two screens</button>
+              <button type="button" class="tool" id="demo-reset">Start again</button>
+            </div>
+            <div class="share-box" id="share-box" hidden></div>
+            <div class="demo-panes">
+              <section class="device phone side-customer" aria-label="Daughter's phone">
+                <h2>Daughter's phone</h2>
+                <div class="screen"><p class="shop">Harbour Home Care</p><div class="pane" id="pane-customer"></div></div>
+              </section>
+              <section class="device side-owner" aria-label="Care worker's phone">
+                <h2>Care worker's phone</h2>
+                <div class="screen"><p class="shop">Harbour Home Care</p><div class="pane" id="pane-owner"></div></div>
+              </section>
+            </div>
+            <div class="demo-bar" id="demo-bar" hidden><p id="demo-say" role="status"></p><button type="button" class="btn pop" id="demo-flip"></button></div>
+            <p class="note" id="demo-mode"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <h2>What this does for a business</h2>
+          <div class="rows">
+            <div class="row"><h3>Families know what's happening</h3><p>They see when the visit starts, what happened and when it ends.</p></div>
+            <div class="row"><h3>Quick for busy staff</h3><p>A tap for each thing done and a short note. No long forms.</p></div>
+            <div class="row"><h3>Messages go to the right person</h3><p>Families can ask for something small and see that it was read.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="wrap">
+          <h2>Want one like this?</h2>
+          <p>Yours would have your name, your prices and only the parts you need.</p>
+          <a class="btn pop" href="contact.html">Ask me about it</a>
+          <ul class="other-demos"><li><a href="demo-cafe.html">Café ordering</a></li><li><a href="demo-salon.html">Salon bookings</a></li><li><a href="demo-trades.html">Tradie quotes and jobs</a></li></ul>
+        </div>
+      </section>
+    </main>
+
+    <!--footer-->
+  </body>
+</html>
