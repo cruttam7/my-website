@@ -38,8 +38,10 @@ describe("contact emails through Gmail", () => {
       expect.objectContaining({ host: "smtp.gmail.com", auth: { user: "site@gmail.com", pass: "abcdefghijklmnop" } }),
     );
     const sent = mail.sendMail.mock.calls[0]![0];
-    expect(sent).toMatchObject({ to: "me@example.com", replyTo: { address: "kim@example.com" }, subject: "Website message from Kim Lee" });
+    expect(sent).toMatchObject({ to: "me@example.com", replyTo: { address: "kim@example.com" }, subject: "New enquiry from Kim Lee: a website" });
     expect(sent.text).toContain(payload.message);
+    expect(sent.html).toContain(payload.message);
+    expect(sent.html).toContain("mailto:kim%40example.com");
   });
 
   it("keeps a message that couldn't be emailed and sends it with the next one", async () => {
@@ -83,6 +85,20 @@ describe("email details", () => {
     }, "https://example.com");
     expect(email.subject).not.toMatch(/[\r\n]/);
     expect(email.replyTo.name).not.toMatch(/[\r\n]/);
+  });
+
+  it("escapes visitor text in the HTML version and keeps line breaks", () => {
+    const email = buildEmail(readSettingsFrom(good), {
+      id: 2,
+      name: '<img src=x onerror="alert(1)">',
+      email: "x@example.com",
+      topic: "website",
+      message: "Line one\n<script>alert(1)</script>",
+      createdAt: "2026-12-26T01:00:00.000Z",
+    }, "https://example.com");
+    expect(email.html).not.toContain("<script>");
+    expect(email.html).not.toContain("<img src=x");
+    expect(email.html).toContain("Line one<br>&lt;script&gt;");
   });
 });
 
