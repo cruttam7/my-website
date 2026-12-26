@@ -61,6 +61,8 @@ export const api = {
   health: () => request<Health>("/health", {}, 3000),
   contact: (payload: Record<string, string>) =>
     request<{ ok: boolean; id?: number }>("/contact", { method: "POST", body: JSON.stringify(payload) }, 8000),
+  book: (payload: Record<string, string>) =>
+    request<{ ok: boolean; id?: number }>("/book", { method: "POST", body: JSON.stringify(payload) }, 8000),
   raw: async (path: string) => {
     const started = performance.now();
     const res = await fetch(`${API}${path}`, { signal: AbortSignal.timeout(4000) });

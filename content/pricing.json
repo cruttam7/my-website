@@ -1,0 +1,56 @@
+{
+  "note": "Starting prices in Australian dollars. I'll confirm your exact price in writing before any work starts.",
+  "packages": [
+    {
+      "id": "starter",
+      "name": "One-page site",
+      "price": "From $690",
+      "for": "For a sole trader or new business that needs to be found online.",
+      "includes": [
+        "One page with your services, hours and contact details",
+        "Works on phones and computers",
+        "A contact form that comes to your email",
+        "A map and a tap-to-call button",
+        "One round of changes before it goes live"
+      ]
+    },
+    {
+      "id": "business",
+      "name": "Small business site",
+      "price": "From $1,490",
+      "for": "For cafés, salons and trades who want a proper site.",
+      "featured": true,
+      "includes": [
+        "Up to 5 pages, like home, services, prices, about and contact",
+        "Works on phones and computers",
+        "A contact form that comes to your email",
+        "Set up so Google can list your site",
+        "Two rounds of changes before it goes live"
+      ]
+    },
+    {
+      "id": "bookings",
+      "name": "Site with bookings",
+      "price": "From $2,490",
+      "for": "For businesses that take bookings, orders or requests.",
+      "includes": [
+        "Everything in the small business site",
+        "An online booking, order or request form, like the demos",
+        "Each booking or order comes straight to your email",
+        "Two rounds of changes before it goes live"
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "name": "Changes after launch",
+      "price": "From $49 a month, or pay per change",
+      "body": "Optional. Small updates like new prices, photos or opening hours."
+    },
+    {
+      "name": "Web address and hosting",
+      "price": "Not included",
+      "body": "You pay these to the provider in your own name, so you own them. I'll tell you the exact cost before you agree to anything."
+    }
+  ]
+}

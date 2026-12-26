@@ -1,5 +1,6 @@
 import "./styles.css";
 import { api, fallback } from "./api";
+import { initBooking } from "./booking";
 import { initContact } from "./contact";
 import { renderProfile, renderProjects } from "./render";
 import { drawArt, initPreview } from "./preview";
@@ -36,6 +37,7 @@ function boot() {
   drawArt();
   initPreview();
   initContact();
+  initBooking();
   void showServer();
 }
 

@@ -17,6 +17,15 @@ describe("trust basics", () => {
     expect(read("contact.html")).toContain('href="privacy.html"');
   });
 
+  it("shows prices and a booking form on the services page", () => {
+    const services = read("services.html");
+    expect(services).toContain('id="pricing-list"');
+    expect(services).toContain('id="book-form"');
+    expect(services).toContain('href="privacy.html"');
+    expect(read("contact.html")).toContain('href="services.html#book"');
+    expect(read("privacy.html")).toContain("When you book a free chat");
+  });
+
   it("labels every demo as a made-up business", () => {
     for (const page of pages.filter((f) => f.startsWith("demo-"))) {
       expect(read(page), page).toMatch(/class="demo-tag">Demo · .+ is a made-up /);
