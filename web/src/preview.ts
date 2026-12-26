@@ -1,6 +1,6 @@
 import { $, $$, esc } from "./util";
 
-export type Trade = "trade" | "cafe" | "salon" | "care" | "barber" | "restaurant";
+export type Trade = "trade" | "cafe" | "salon" | "care" | "barber" | "restaurant" | "nails" | "takeaway";
 
 interface Sample {
   label: string;
@@ -61,6 +61,28 @@ export const SAMPLES: Record<Trade, Sample> = {
     items: ["Menu", "Bookings", "Functions"],
     art: '<rect class="a1" width="200" height="200"/><circle class="a5" cx="100" cy="104" r="78"/><circle class="a2" cx="100" cy="104" r="48"/><circle class="s3" cx="100" cy="104" r="32"/><path class="s4" d="M30 50v26a10 10 0 0 0 20 0V50M40 50v108"/><path class="a4" d="M170 48c-14 8-18 32-18 52h9v58h9z"/>',
   },
+  nails: {
+    label: "nail or beauty salon",
+    line: "Nails you'll want to show off.",
+    text: "Manicures, gel and lashes, booked in a minute.",
+    button: "Book online",
+    items: ["Nails", "Gel", "Lashes"],
+    art: '<rect class="a1" width="200" height="200"/><circle class="a5" cx="100" cy="104" r="78"/><rect class="a4" x="86" y="30" width="28" height="58" rx="6"/><rect class="a3" x="60" y="84" width="80" height="90" rx="20"/><rect class="a2" x="74" y="102" width="14" height="52" rx="7"/><circle class="a4" cx="152" cy="54" r="8"/><circle class="a4" cx="46" cy="148" r="6"/><circle class="a3" cx="160" cy="150" r="5"/>',
+  },
+  takeaway: {
+    label: "takeaway",
+    line: "Hot, fresh and ready to grab.",
+    text: "See the menu and order for pickup from your phone.",
+    button: "Order pickup",
+    items: ["Menu", "Pickup", "Specials"],
+    art: '<rect class="a1" width="200" height="200"/><circle class="a5" cx="100" cy="104" r="78"/><path class="s4" d="M120 26 98 100M144 34 110 102"/><path class="a2" d="M66 96c8-26 60-26 68 0z"/><path class="a3" d="M46 92h108l-16 84H62z"/><path class="a4" d="M46 92h108l-4 18H50z"/><path class="s1" d="M80 132h40"/>',
+  },
+};
+
+/** Extra artwork for cards that aren't a kind of business, like the free website check. */
+const EXTRA_ART: Record<string, string> = {
+  check:
+    '<rect class="a1" width="200" height="200"/><circle class="a5" cx="100" cy="104" r="78"/><rect class="a2" x="58" y="40" width="84" height="124" rx="10"/><rect class="a4" x="80" y="32" width="40" height="18" rx="6"/><path class="s3" d="m72 80 8 8 14-16M72 112l8 8 14-16M72 144l8 8 14-16"/><path class="s4" d="M106 82h22M106 114h22M106 146h22"/>',
 };
 
 const isTrade = (v: string | undefined): v is Trade => Boolean(v && Object.hasOwn(SAMPLES, v));
@@ -88,6 +110,9 @@ export function ideaMessage(name: string, trade: string): string {
 }
 
 export function savedIdea(): string {
+  // A message the visitor asked for, like their website check result, comes first.
+  const idea = read("idea");
+  if (idea) return idea;
   const demo = read("demo");
   const tried = isTrade(demo) ? `Hi Uttam, I tried your ${SAMPLES[demo].label} demo and I'd like something like it for my business.` : "";
   return ideaMessage(read("biz"), read("trade") || "trade") || tried;
@@ -98,6 +123,7 @@ export function drawArt(): void {
   $$<SVGElement>("[data-art]").forEach((svg) => {
     const kind = svg.dataset.art;
     if (isTrade(kind)) svg.innerHTML = SAMPLES[kind].art;
+    else if (kind && Object.hasOwn(EXTRA_ART, kind)) svg.innerHTML = EXTRA_ART[kind]!;
   });
 }
 

@@ -2,11 +2,19 @@ import { defineConfig, type Plugin } from "vite";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { faqHtml, type FaqItem } from "./web/src/faq";
+import { checkIndustries, fillIndustries, type Industry } from "./web/src/industry";
 import { fillPrices, type PricedPackage } from "./web/src/prices";
 import { fontPreload, headTags, robotsTxt, sitemapXml, structuredData, type Pricing, type Profile, type Site } from "./web/src/seo";
 
 const web = (file: string) => resolve(import.meta.dirname, "web", file);
 const content = <T>(file: string) => JSON.parse(readFileSync(resolve(import.meta.dirname, "content", file), "utf8")) as T;
+
+/** The pages for one kind of business, checked once so a mistake stops the build. */
+function industries(): Industry[] {
+  const items = content<Industry[]>("industries.json");
+  checkIndustries(items, content<{ packages: PricedPackage[] }>("pricing.json").packages.map((p) => p.id));
+  return items;
+}
 
 /** Puts the shared header and footer into every page, marks the current page in the menu,
  *  builds the common questions from content/faq.json (the site helper answers from the same file)
@@ -27,8 +35,10 @@ function partials(): Plugin {
           .replace("    <!--header-->", header)
           .replace("    <!--footer-->", readFileSync(web("partials/footer.html"), "utf8"))
           .replace("<!--faq-->", () => faqHtml(content<FaqItem[]>("faq.json")));
+        // Pages for barbers, salons and so on come from content/industries.json.
+        const withIndustries = fillIndustries(filled, industries());
         // Prices like "from $690" come from content/pricing.json, so pages never show an old price.
-        return fillPrices(filled, content<{ packages: PricedPackage[] }>("pricing.json").packages);
+        return fillPrices(withIndustries, content<{ packages: PricedPackage[] }>("pricing.json").packages);
       },
     },
   };
@@ -61,7 +71,14 @@ function seo(pages: string[]): Plugin {
       const file = ctx.path.split("/").pop() || "index.html";
       const extra = [
         headTags(site, file),
-        structuredData(site, file, content<Profile>("profile.json"), content<Pricing>("pricing.json"), content<FaqItem[]>("faq.json")),
+        structuredData(
+          site,
+          file,
+          content<Profile>("profile.json"),
+          content<Pricing>("pricing.json"),
+          content<FaqItem[]>("faq.json"),
+          industries(),
+        ),
       ]
         .filter(Boolean)
         .join("\n    ");
@@ -98,6 +115,11 @@ const input = {
   notFound: web("404.html"),
   inbox: web("inbox.html"),
   flyer: web("flyer.html"),
+  check: web("check.html"),
+  barbers: web("websites-for-barbers.html"),
+  salons: web("websites-for-salons.html"),
+  takeaways: web("websites-for-takeaways.html"),
+  tradies: web("websites-for-tradies.html"),
 };
 
 export default defineConfig({

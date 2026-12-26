@@ -1,12 +1,14 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { fillIndustries, type Industry } from "./industry";
 import { fontPreload, headTags, isHidden, pageUrl, robotsTxt, sitemapXml, startingPrice, structuredData, type Site } from "./seo";
 
 const root = resolve(import.meta.dirname, "..", "..");
 const web = resolve(root, "web");
-const read = (file: string) => readFileSync(resolve(web, file), "utf8");
 const json = (file: string) => JSON.parse(readFileSync(resolve(root, "content", file), "utf8"));
+/** A page as the build sees it, with the kind-of-business pages filled in from content/industries.json. */
+const read = (file: string) => fillIndustries(readFileSync(resolve(web, file), "utf8"), json("industries.json") as Industry[]);
 const pages = readdirSync(web).filter((f) => f.endsWith(".html"));
 const site: Site = { url: "https://example.com.au", name: "Uttam Dhakal", locale: "en_AU", shareImage: "/img/share.jpg" };
 const meta = (html: string, name: string) => new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`).exec(html)?.[1];

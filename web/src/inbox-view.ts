@@ -83,3 +83,19 @@ export function messageHtml(m: InboxMessage): string {
   </li>`;
 }
 
+/** One spreadsheet cell. Cells starting with = + - @ get a ' in front, so a spreadsheet never runs them as a formula. */
+export function csvCell(value: unknown): string {
+  let text = String(value ?? "");
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+/** The messages as a CSV file that Excel, Numbers or Google Sheets can open. */
+export function messagesCsv(items: InboxMessage[]): string {
+  const rows = [
+    ["Date", "Name", "Email", "Topic", "Replied", "Message"],
+    ...items.map((m) => [when(m.createdAt), m.name, m.email, topicLabel(m.topic), m.doneAt ? "Yes" : "No", m.message]),
+  ];
+  // The byte-order mark helps Excel read accents and other characters correctly.
+  return "\uFEFF" + rows.map((r) => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
+}

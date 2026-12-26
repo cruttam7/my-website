@@ -1,9 +1,11 @@
 import "./styles.css";
 import { api, fallback } from "./api";
 import { initBooking } from "./booking";
+import { initCheck } from "./check";
 import { initContact } from "./contact";
 import { initHelper } from "./helper";
 import { initQuickBar } from "./quickbar";
+import { initShare } from "./share";
 import { renderProfile, renderProjects } from "./render";
 import { drawArt, initPreview } from "./preview";
 import { $, formatUptime } from "./util";
@@ -40,6 +42,8 @@ function boot() {
   initPreview();
   initContact();
   initBooking();
+  initCheck();
+  initShare();
   initHelper();
   initQuickBar();
   void showServer();

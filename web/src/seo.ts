@@ -23,7 +23,16 @@ export interface Profile {
 }
 
 export interface Pricing {
-  packages: { name: string; price: string; for: string }[];
+  packages: { id?: string; name: string; price: string; for: string }[];
+}
+
+/** The parts of a kind-of-business page (content/industries.json) that search engines get. */
+export interface IndustryMeta {
+  file: string;
+  name: string;
+  description: string;
+  package: string;
+  faq: FaqItem[];
 }
 
 /** Demo pages show made-up businesses, so search engines are asked not to list them.
@@ -45,10 +54,10 @@ const jsonScript = (data: unknown) =>
 export { startingPrice };
 
 /** The common questions as structured data, so search engines can match a question to its answer. */
-function faqPage(site: Site, items: FaqItem[]) {
+function faqPage(site: Site, items: FaqItem[], file = "services.html") {
   return {
     "@type": "FAQPage",
-    "@id": `${pageUrl(site, "services.html")}#faq`,
+    "@id": `${pageUrl(site, file)}#faq`,
     mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.q,
@@ -85,7 +94,43 @@ function person(site: Site, profile: Profile) {
 
 /** Structured data (schema.org) that tells search engines who runs the site and what it offers.
  *  Only facts already on the site: no address, phone, reviews or ratings. */
-export function structuredData(site: Site, file: string, profile: Profile, pricing: Pricing, faq: FaqItem[] = []): string {
+export function structuredData(
+  site: Site,
+  file: string,
+  profile: Profile,
+  pricing: Pricing,
+  faq: FaqItem[] = [],
+  industries: IndustryMeta[] = [],
+): string {
+  const industry = industries.find((i) => i.file === file);
+  if (industry) {
+    const pkg = pricing.packages.find((p) => p.id === industry.package);
+    const from = pkg ? startingPrice(pkg.price) : undefined;
+    const service = {
+      "@type": "Service",
+      name: `Websites for ${industry.name.toLowerCase()} in Adelaide`,
+      serviceType: "Website design and development",
+      description: industry.description,
+      url: pageUrl(site, file),
+      provider: person(site, profile),
+      areaServed,
+      audience: { "@type": "BusinessAudience", audienceType: industry.name },
+      ...(pkg && from !== undefined
+        ? {
+            offers: {
+              "@type": "Offer",
+              name: pkg.name,
+              priceCurrency: "AUD",
+              priceSpecification: { "@type": "PriceSpecification", minPrice: from, priceCurrency: "AUD" },
+            },
+          }
+        : {}),
+    };
+    return jsonScript({
+      "@context": "https://schema.org",
+      "@graph": industry.faq.length ? [service, faqPage(site, industry.faq, file)] : [service],
+    });
+  }
   if (file === "index.html") {
     return jsonScript({
       "@context": "https://schema.org",
