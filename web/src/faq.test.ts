@@ -18,6 +18,10 @@ describe("common questions", () => {
   it("turns links to the site's own pages into links, and escapes everything else", () => {
     expect(linkify("See [prices](services.html#prices).")).toBe('See <a href="services.html#prices">prices</a>.');
     expect(linkify("<b>hi</b> & [x](#book)")).toBe('&lt;b&gt;hi&lt;/b&gt; &amp; <a href="#book">x</a>');
+    expect(linkify("[Book](services.html?package=business#book)")).toBe(
+      '<a href="services.html?package=business#book">Book</a>',
+    );
+    expect(linkify("[bad](services.html?a=1&b=2)")).not.toContain("<a");
     expect(linkify("[bad](https://example.com)")).toBe("[bad](https://example.com)");
     expect(linkify("[bad](javascript:alert(1))")).not.toContain("<a");
   });

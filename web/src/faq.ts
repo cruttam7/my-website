@@ -8,8 +8,9 @@ export interface FaqItem {
   keywords?: string[];
 }
 
-/** Only links to this site's own pages: no "https:", "javascript:" or other schemes. */
-const SAFE_HREF = /^(?:[a-z0-9-]+\.html)?(?:#[a-z0-9-]+)?$/i;
+/** Only links to this site's own pages: no "https:", "javascript:" or other schemes.
+ *  A simple query like ?package=business is allowed, so a link can pick a package on the booking form. */
+const SAFE_HREF = /^(?:[a-z0-9-]+\.html)?(?:\?[a-z0-9-]+=[a-z0-9-]+)?(?:#[a-z0-9-]+)?$/i;
 
 /** Escapes the text, then turns [words](page.html) into links to this site's own pages. */
 export function linkify(text: string): string {
