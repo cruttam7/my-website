@@ -1,0 +1,7 @@
+{
+  "note": "The site's public address. Change url here (or set SITE_URL) when the site moves to its own domain, then rebuild. Page addresses for Google, the sitemap and sharing links all come from it.",
+  "url": "https://uttam-portfolio.tail5d8148.ts.net",
+  "name": "Uttam Dhakal",
+  "locale": "en_AU",
+  "shareImage": "/img/share.jpg"
+}

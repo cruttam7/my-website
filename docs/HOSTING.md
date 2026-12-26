@@ -63,6 +63,16 @@ costs nothing, and **no router ports are opened**.
 | Manual backup | `npm run backup` (writes `data\backups\site-YYYY-MM-DD.db`, keeps 14) |
 | Stop the public address | `tailscale funnel --https=443 off` |
 
+## Search engines and moving to your own domain
+
+Every page gets its main address (canonical link), sharing tags and, for the demo pages, a "don't list this" tag at build time. The build also writes `robots.txt` and `sitemap.xml`. All of these use the address in `content/site.json`.
+
+When the site moves to its own domain:
+
+1. Change `url` in `content/site.json` (and `SITE_URL` in `.env`, which the server uses in emails).
+2. Rebuild and restart, as in Day-to-day.
+3. Add the site to Google Search Console and submit `https://<your-domain>/sitemap.xml`.
+
 ## Security notes
 
 - The app binds to `127.0.0.1`, so only the tunnel can reach it; it is not visible on the home Wi-Fi or the internet directly.

@@ -2,8 +2,10 @@ import { defineConfig, type Plugin } from "vite";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { faqHtml, type FaqItem } from "./web/src/faq";
+import { headTags, robotsTxt, sitemapXml, structuredData, type Pricing, type Profile, type Site } from "./web/src/seo";
 
 const web = (file: string) => resolve(import.meta.dirname, "web", file);
+const content = <T>(file: string) => JSON.parse(readFileSync(resolve(import.meta.dirname, "content", file), "utf8")) as T;
 
 /** Puts the shared header and footer into every page, marks the current page in the menu,
  *  and builds the common questions from content/faq.json (the site helper answers from the same file). */
@@ -28,9 +30,56 @@ function partials(): Plugin {
   };
 }
 
+/** Search basics on every page (main address, sharing tags, "don't list" on demos, structured data),
+ *  plus robots.txt and sitemap.xml built from the same page list. The address comes from
+ *  SITE_URL or content/site.json, so a new domain later is a one-line change. */
+function seo(pages: string[]): Plugin {
+  const fromFile = content<Site>("site.json");
+  const site: Site = { ...fromFile, url: (process.env.SITE_URL || fromFile.url).replace(/\/+$/, "") };
+  const files = { "robots.txt": () => robotsTxt(site), "sitemap.xml": () => sitemapXml(site, pages) };
+  return {
+    name: "seo",
+    transformIndexHtml(html, ctx) {
+      const file = ctx.path.split("/").pop() || "index.html";
+      const extra = [headTags(site, file), structuredData(site, file, content<Profile>("profile.json"), content<Pricing>("pricing.json"))]
+        .filter(Boolean)
+        .join("\n    ");
+      return html.replace("  </head>", `    ${extra}\n  </head>`);
+    },
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const make = files[req.url as keyof typeof files];
+        if (!make) return next();
+        res.setHeader("Content-Type", req.url === "/sitemap.xml" ? "application/xml" : "text/plain");
+        res.end(make());
+      });
+    },
+    generateBundle() {
+      for (const [fileName, make] of Object.entries(files)) this.emitFile({ type: "asset", fileName, source: make() });
+    },
+  };
+}
+
+const input = {
+  main: web("index.html"),
+  work: web("work.html"),
+  demos: web("demos.html"),
+  demoCafe: web("demo-cafe.html"),
+  demoSalon: web("demo-salon.html"),
+  demoTrades: web("demo-trades.html"),
+  demoCare: web("demo-care.html"),
+  demoBarber: web("demo-barber.html"),
+  demoRestaurant: web("demo-restaurant.html"),
+  services: web("services.html"),
+  about: web("about.html"),
+  contact: web("contact.html"),
+  privacy: web("privacy.html"),
+  notFound: web("404.html"),
+};
+
 export default defineConfig({
   root: "web",
-  plugins: [partials()],
+  plugins: [partials(), seo(Object.values(input).map((path) => path.split(/[\\/]/).pop()!))],
   // Relative base so the same build works at "/" (home server) and "/my-website/" (GitHub Pages).
   base: "./",
   publicDir: "public",
@@ -40,22 +89,7 @@ export default defineConfig({
     target: "es2022",
     modulePreload: { polyfill: false },
     rollupOptions: {
-      input: {
-        main: web("index.html"),
-        work: web("work.html"),
-        demos: web("demos.html"),
-        demoCafe: web("demo-cafe.html"),
-        demoSalon: web("demo-salon.html"),
-        demoTrades: web("demo-trades.html"),
-        demoCare: web("demo-care.html"),
-        demoBarber: web("demo-barber.html"),
-        demoRestaurant: web("demo-restaurant.html"),
-        services: web("services.html"),
-        about: web("about.html"),
-        contact: web("contact.html"),
-        privacy: web("privacy.html"),
-        notFound: web("404.html"),
-      },
+      input,
     },
   },
   server: {
