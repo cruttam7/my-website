@@ -48,6 +48,8 @@ export default defineConfig({
         demoSalon: web("demo-salon.html"),
         demoTrades: web("demo-trades.html"),
         demoCare: web("demo-care.html"),
+        demoBarber: web("demo-barber.html"),
+        demoRestaurant: web("demo-restaurant.html"),
         services: web("services.html"),
         about: web("about.html"),
         contact: web("contact.html"),

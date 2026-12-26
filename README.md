@@ -7,7 +7,7 @@ home server and to double as a working example of the systems I build for client
 
 - Separate pages for Home, Demos, Work, Services, About and Contact, sharing one header and footer (`web/partials/`)
 - Live preview on the home page: type a business name, pick a trade, and a sample website appears in that style (`web/src/preview.ts`)
-- Four working demos (café orders, salon bookings, tradie quotes, care updates): private rooms in SQLite, live updates over server-sent events, QR code for a second screen
+- Six working demos (café orders, salon bookings, barber walk-in queue, restaurant table bookings, plumber quotes, care updates): private rooms in SQLite, live updates over server-sent events, QR code for a second screen
 - Project case studies (problem, what I did, result)
 - "Ask a question" site helper on every page: answers from the site's own words and suggests a package, all inside the visitor's browser, with no AI service, no cost and nothing sent anywhere (`web/src/helper-brain.ts`)
 - Contact form backed by a validated, rate-limited JSON API that stores messages in SQLite

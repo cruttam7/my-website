@@ -29,7 +29,7 @@ After editing `content/`, rebuild the front end.
 | GET | `/api/posts` | Build-log entries (no bodies). |
 | GET | `/api/posts/:slug` | One entry with its body. |
 | GET | `/api/profile` | Name, intro, stack, services, work history, education, links. |
-| POST | `/api/demo/:kind` | Starts a private demo room (`cafe`, `salon`, `trade`, `care`). |
+| POST | `/api/demo/:kind` | Starts a private demo room (`cafe`, `salon`, `barber`, `restaurant`, `trade`, `care`). |
 | GET | `/api/demo/rooms/:room` | The room as it is now. |
 | POST | `/api/demo/rooms/:room/actions` | One action. `409` with a plain message if it isn't allowed. |
 | GET | `/api/demo/rooms/:room/live` | Server-sent events: every change, straight away. |
