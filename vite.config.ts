@@ -48,6 +48,7 @@ export default defineConfig({
         services: web("services.html"),
         about: web("about.html"),
         contact: web("contact.html"),
+        privacy: web("privacy.html"),
         notFound: web("404.html"),
       },
     },

@@ -10,7 +10,7 @@ home server and to double as a working example of the systems I build for client
 - Four working demos (café orders, salon bookings, tradie quotes, care updates): private rooms in SQLite, live updates over server-sent events, QR code for a second screen
 - Project case studies (problem, what I did, result)
 - Contact form backed by a validated, rate-limited JSON API that stores messages in SQLite
-- Works on phones, keyboard friendly, no tracking scripts
+- Works on phones, keyboard friendly, no tracking scripts, with a plain-English privacy page
 
 **Stack:** TypeScript · Vite · Fastify · SQLite (`node:sqlite`) · zod · Vitest · GitHub Actions
 

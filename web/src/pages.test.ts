@@ -1,0 +1,32 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+
+const web = resolve(import.meta.dirname, "..");
+const read = (file: string) => readFileSync(resolve(web, file), "utf8");
+const pages = readdirSync(web).filter((f) => f.endsWith(".html"));
+
+describe("trust basics", () => {
+  it("builds every page, including privacy", () => {
+    const vite = readFileSync(resolve(web, "..", "vite.config.ts"), "utf8");
+    for (const page of pages) expect(vite, page).toContain(`web("${page}")`);
+  });
+
+  it("links the privacy page from the footer and the contact form", () => {
+    expect(read("partials/footer.html")).toContain('href="privacy.html"');
+    expect(read("contact.html")).toContain('href="privacy.html"');
+  });
+
+  it("labels every demo as a made-up business", () => {
+    for (const page of pages.filter((f) => f.startsWith("demo-"))) {
+      expect(read(page), page).toMatch(/class="demo-tag">Demo · .+ is a made-up /);
+    }
+  });
+
+  it("keeps placeholders out of what visitors can read", () => {
+    for (const page of [...pages, "partials/footer.html", "partials/header.html"]) {
+      const visible = read(page).replace(/<!--[\s\S]*?-->/g, "");
+      expect(visible, page).not.toMatch(/\bPLACEHOLDER\b|\bTODO\b|[Ll]orem ipsum/);
+    }
+  });
+});
