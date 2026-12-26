@@ -9,6 +9,7 @@ home server and to double as a working example of the systems I build for client
 - Live preview on the home page: type a business name, pick a trade, and a sample website appears in that style (`web/src/preview.ts`)
 - Four working demos (café orders, salon bookings, tradie quotes, care updates): private rooms in SQLite, live updates over server-sent events, QR code for a second screen
 - Project case studies (problem, what I did, result)
+- "Ask a question" site helper on every page: answers from the site's own words and suggests a package, all inside the visitor's browser, with no AI service, no cost and nothing sent anywhere (`web/src/helper-brain.ts`)
 - Contact form backed by a validated, rate-limited JSON API that stores messages in SQLite
 - Works on phones, keyboard friendly, no tracking scripts, with a plain-English privacy page
 
@@ -55,6 +56,7 @@ All words on the site live in `content/`:
 - `profile.json`: intro, stack, services, work history, training projects, education, links
 - `projects.json`: project case studies
 - `posts.json`: build-log notes
+- `faq.json`: common questions on the services page (the site helper answers from these too)
 - `pricing.json`: website packages and starting prices on the services page (the booking form and its emails use the same names)
 
 The server validates these files at startup, so a mistake shows up immediately.

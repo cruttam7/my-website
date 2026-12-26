@@ -26,6 +26,11 @@ describe("trust basics", () => {
     expect(read("privacy.html")).toContain("When you book a free chat");
   });
 
+  it("explains the question helper on the privacy page", () => {
+    expect(read("privacy.html")).toContain("The question helper");
+    expect(read("privacy.html")).toMatch(/isn't sent to me or anyone else/);
+  });
+
   it("labels every demo as a made-up business", () => {
     for (const page of pages.filter((f) => f.startsWith("demo-"))) {
       expect(read(page), page).toMatch(/class="demo-tag">Demo · .+ is a made-up /);

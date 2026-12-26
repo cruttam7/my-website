@@ -11,7 +11,7 @@ server/         Fastify API + static file server
   routes/       health, content (projects/posts/profile), contact, admin
   db.ts         SQLite store with versioned migrations (node:sqlite)
   content.ts    loads and validates content/*.json with zod at startup
-content/        projects.json, posts.json, profile.json, pricing.json: the site's words live here
+content/        projects.json, posts.json, profile.json, pricing.json, faq.json: the site's words live here
 deploy/windows  scripts to run the site as a boot-time service on the home server
 docs/           this file and HOSTING.md
 ```
@@ -54,6 +54,13 @@ Errors are JSON: `{ "error": "validation_error", "message": "...", "fields": { "
 8. **One set of demo rules** (`server/demo/logic.ts`) used by both the server and the browser. The server checks every action;
    if it can't be reached, the same rules run in the browser so a demo never looks broken.
 9. **Save first, email second.** Contact messages go to SQLite, then to email from Uttam's own Gmail (an app password, so no outside service sees them). Failed emails are tried again each hour for a week.
+10. **The site helper runs in the browser, not on an AI service.** It is a small search over the site's own words
+    (`content/faq.json`, `pricing.json`, the services in `profile.json`) plus simple rules that suggest a package.
+    A hosted AI model would cost money per question or need an account, and one in the browser or on the home
+    laptop would be a big download or too slow on a phone. This way it costs nothing, answers instantly, can only
+    repeat what the site says (or say it doesn't know), and nothing the visitor types leaves their device.
+    It loads only when someone opens it. Trade-off: it matches words rather than understanding them, so unusual
+    questions get "I can't find that" and a link to contact Uttam.
 
 ## What I would add next
 

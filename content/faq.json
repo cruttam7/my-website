@@ -1,0 +1,57 @@
+[
+  {
+    "q": "How much does it cost?",
+    "a": "See the [prices](services.html#prices) on the services page. They're starting prices, and I'll confirm your exact price in writing before any work starts.",
+    "keywords": ["cost", "price", "much", "charge", "fee", "expensive", "cheap", "quote", "budget", "pay"]
+  },
+  {
+    "q": "What happens on the free chat?",
+    "a": "We talk by phone or video about your business and what you want the site to do. It costs nothing, and you don't have to go ahead afterwards. [Book a free chat](services.html#book).",
+    "keywords": ["chat", "call", "meeting", "consultation", "talk", "free", "book", "video", "phone"]
+  },
+  {
+    "q": "What do you need from me?",
+    "a": "Your business details, any photos or logo you have, and an idea of what you want customers to do on the site.",
+    "keywords": ["need", "provide", "photos", "logo", "details", "content", "prepare", "send"]
+  },
+  {
+    "q": "Will it work on phones?",
+    "a": "Yes. I build and test for phones as well as computers.",
+    "keywords": ["phone", "mobile", "iphone", "android", "tablet", "responsive", "computer"]
+  },
+  {
+    "q": "I'm not good with computers. Is that OK?",
+    "a": "Yes. I explain things in plain English and keep the tools simple to use.",
+    "keywords": ["computers", "technical", "tech", "easy", "simple", "beginner", "understand", "english"]
+  },
+  {
+    "q": "Who will I be dealing with?",
+    "a": "Just me, Uttam. I'm one person in Adelaide, not an agency, so the person you talk to is the person who builds it.",
+    "keywords": ["who", "agency", "team", "person", "uttam", "adelaide", "deal", "located", "where", "based"]
+  },
+  {
+    "q": "Are the demos real businesses?",
+    "a": "No. Corner Cup, Studio Fern, Bright Spark Plumbing and Harbour Home Care are made-up businesses so you can try the tools safely. They show what I can build, and yours would use your own name, prices and photos. [Try the demos](demos.html).",
+    "keywords": ["demo", "demos", "real", "example", "sample", "fake", "try", "cafe", "salon", "plumbing", "care"]
+  },
+  {
+    "q": "Can I see work you've done?",
+    "a": "Yes. My [work page](work.html) shows real projects with what went well and what didn't, and most have their code public on GitHub.",
+    "keywords": ["work", "portfolio", "examples", "projects", "done", "previous", "past", "github", "experience"]
+  },
+  {
+    "q": "Who owns the website?",
+    "a": "You do. Your words, photos and site are yours, and if you ever want to move to someone else, I'll hand everything over.",
+    "keywords": ["own", "owner", "ownership", "mine", "move", "hand", "transfer", "keep"]
+  },
+  {
+    "q": "Is there an ongoing cost?",
+    "a": "I'll tell you up front if anything has an ongoing cost, like a web address or hosting, before you agree to anything. No surprise bills.",
+    "keywords": ["ongoing", "monthly", "month", "yearly", "hosting", "domain", "address", "renewal", "subscription", "bills", "hidden"]
+  },
+  {
+    "q": "How quickly do you reply?",
+    "a": "Usually the same day. Send a message through the [contact page](contact.html).",
+    "keywords": ["reply", "respond", "quickly", "fast", "contact", "email", "message", "reach", "touch"]
+  }
+]

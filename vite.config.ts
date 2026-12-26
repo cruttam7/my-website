@@ -1,10 +1,12 @@
 import { defineConfig, type Plugin } from "vite";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { faqHtml, type FaqItem } from "./web/src/faq";
 
 const web = (file: string) => resolve(import.meta.dirname, "web", file);
 
-/** Puts the shared header and footer into every page and marks the current page in the menu. */
+/** Puts the shared header and footer into every page, marks the current page in the menu,
+ *  and builds the common questions from content/faq.json (the site helper answers from the same file). */
 function partials(): Plugin {
   return {
     name: "partials",
@@ -19,7 +21,8 @@ function partials(): Plugin {
         );
         return html
           .replace("    <!--header-->", header)
-          .replace("    <!--footer-->", readFileSync(web("partials/footer.html"), "utf8"));
+          .replace("    <!--footer-->", readFileSync(web("partials/footer.html"), "utf8"))
+          .replace("<!--faq-->", () => faqHtml(JSON.parse(readFileSync(resolve(import.meta.dirname, "content", "faq.json"), "utf8")) as FaqItem[]));
       },
     },
   };
