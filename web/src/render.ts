@@ -6,6 +6,7 @@ const STATUS_LABEL: Record<Project["status"], string> = {
   running: "Running now",
   paused: "Stopped",
   building: "In progress",
+  code: "Open source",
 };
 
 function projectCard(p: Project, short: boolean): string {
@@ -15,11 +16,16 @@ function projectCard(p: Project, short: boolean): string {
         <div><dt>What I did</dt><dd>${p.solution}</dd></div>
         <div><dt>The result</dt><dd>${p.result}</dd></div>
       </dl>`;
+  const highlight = p.highlight
+    ? html`<p class="highlight"><strong>${p.highlight.value}</strong><span>${p.highlight.label}</span></p>`
+    : "";
+  const code = p.repo && !short ? html`<p class="code-link"><a href="${p.repo}" rel="noopener">See the code on GitHub</a></p>` : "";
   return html`
     <article class="project" id="${p.slug}">
       <p class="status status-${p.status}">${STATUS_LABEL[p.status]}</p>
       <h3>${raw(short ? html`<a href="work.html#${p.slug}">${p.title}</a>` : html`${p.title}`)}</h3>
-      <p>${p.summary}</p>${raw(short ? "" : details)}
+      ${raw(highlight)}
+      <p>${p.summary}</p>${raw(short ? "" : details)}${raw(code)}
     </article>`;
 }
 
@@ -30,7 +36,8 @@ export function renderProjects(projects: Project[]): void {
   const short = grid.dataset.view === "short";
   const shown = projects
     .filter((p) => !short || p.featured)
-    .sort((a, b) => Number(b.featured) - Number(a.featured) || b.year - a.year);
+    // Featured first; otherwise the order in content/projects.json (sort is stable).
+    .sort((a, b) => Number(b.featured) - Number(a.featured));
   grid.innerHTML = shown.map((p) => projectCard(p, short)).join("");
   // Cards are added after load, so jump to a linked project once it exists.
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

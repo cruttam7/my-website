@@ -11,10 +11,12 @@ export const ProjectSchema = z.object({
   result: z.string(),
   tradeoffs: z.string(),
   tags: z.array(z.string()),
-  status: z.enum(["live", "running", "paused", "building"]),
+  status: z.enum(["live", "running", "paused", "building", "code"]),
   year: z.number().int(),
   featured: z.boolean(),
   repo: z.url().optional(),
+  /** One big number that sums up the result, shown on the card. */
+  highlight: z.object({ value: z.string(), label: z.string() }).optional(),
 });
 
 export const PostSchema = z.object({

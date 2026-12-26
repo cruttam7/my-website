@@ -103,10 +103,6 @@
   ],
   "training": [
     {
-      "title": "University admin, teacher and student platform",
-      "body": "Backend developer and project manager on a team project: assignments, messages and different access for each type of user."
-    },
-    {
       "title": "Windows Server lab",
       "body": "Built a Windows Server 2022 domain with separate IT, HR and Finance groups, access rules, and secure remote access for staff."
     },

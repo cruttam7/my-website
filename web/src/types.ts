@@ -1,4 +1,4 @@
-export type ProjectStatus = "live" | "running" | "paused" | "building";
+export type ProjectStatus = "live" | "running" | "paused" | "building" | "code";
 
 export interface Project {
   slug: string;
@@ -13,6 +13,7 @@ export interface Project {
   year: number;
   featured: boolean;
   repo?: string;
+  highlight?: { value: string; label: string };
 }
 
 export interface PostMeta {
