@@ -18,6 +18,9 @@ home server and to double as a working example of the systems I build for client
 - Private enquiries page (`/inbox.html`, needs `ADMIN_TOKEN`): every message and booking, reply by email, mark replied, and a simple visit count (daily page totals; no cookies, no IP addresses, robots skipped)
 - Printable A4 flyer with prices and a QR code (`/flyer.html`)
 - Pages and code are pre-compressed (Brotli and gzip) at build time, and the main font is preloaded
+- Pages for barbers, hair and nail salons, takeaways and tradies (`websites-for-*.html`), built from `content/industries.json`, each with its own colours, the matching demo, the package that suits, its own questions and search data
+- A free website check (`/check.html`): nine yes or no questions, a score and tips, worked out in the visitor's browser with nothing sent anywhere
+- "Share this page" buttons (the phone's own share menu, or copy the link), printable flyers for each trade (`/flyer.html?for=barbers`) and a spreadsheet (CSV) download of enquiries in the inbox
 
 **Stack:** TypeScript · Vite · Fastify · SQLite (`node:sqlite`) · zod · Vitest · GitHub Actions
 
@@ -63,6 +66,7 @@ All words on the site live in `content/`:
 - `projects.json`: project case studies
 - `posts.json`: build-log notes
 - `faq.json`: common questions on the services page (the site helper answers from these too)
+- `industries.json`: the pages for each kind of business (barbers, salons, takeaways, tradies). Add one here and a page shell in `web/` to make a new one
 - `pricing.json`: website packages and starting prices on the services page (the booking form and its emails use the same names)
 
 The server validates these files at startup, so a mistake shows up immediately.

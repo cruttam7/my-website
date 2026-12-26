@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Free website check for small businesses · Uttam Dhakal</title>
+    <meta name="description" content="A free two-minute check for Adelaide small businesses: nine yes or no questions about how customers find you online, with tips you can use straight away." />
+    <meta name="theme-color" content="#1f46d8" />
+    <meta property="og:title" content="Free website check for small businesses · Uttam Dhakal" />
+    <meta property="og:description" content="A free two-minute check for Adelaide small businesses: nine yes or no questions about how customers find you online, with tips you can use straight away." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script src="theme.js"></script>
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <!--header-->
+
+    <main id="main">
+      <section class="page-head">
+        <div class="wrap">
+          <p class="kicker">Free · two minutes · nothing to sign up for</p>
+          <h1>Is your website working for your business?</h1>
+          <p class="lede">Answer nine yes or no questions about how customers find you online. You'll get a score and tips you can use straight away, even if you never talk to me.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <form class="check-form" id="check-form" novalidate>
+            <div id="check-questions">
+              <noscript><p>The check needs JavaScript turned on. You can still <a href="services.html#book">book a free chat</a> and I'll go through it with you.</p></noscript>
+            </div>
+            <button class="btn pop" type="submit">See my results</button>
+            <p class="form-status" id="check-status" role="status"></p>
+          </form>
+          <div class="check-result" id="check-result" tabindex="-1" aria-live="polite" hidden></div>
+        </div>
+      </section>
+
+      <section class="section share-section tint">
+        <div class="wrap share-line">
+          <p>Know a business owner who'd find this useful? Send them the check.</p>
+          <button type="button" class="btn" data-share="Free website check for small businesses" hidden>Share the check</button>
+          <p class="share-status" role="status"></p>
+        </div>
+      </section>
+    </main>
+
+    <!--footer-->
+  </body>
+</html>

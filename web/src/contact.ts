@@ -52,6 +52,11 @@ export function initContact(): void {
     try {
       await api.contact({ ...data, elapsed: elapsed() });
       form.reset();
+      try {
+        sessionStorage.removeItem("idea"); // sent, so it shouldn't fill the form again
+      } catch {
+        // Private browsing: nothing was saved.
+      }
       status.dataset.state = "ok";
       status.textContent = "Thanks! Your message has been sent. I'll reply by email.";
     } catch (err) {

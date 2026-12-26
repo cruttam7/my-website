@@ -4,7 +4,16 @@
  * follows content/site.json or SITE_URL when the site moves to its own domain).
  */
 import "./styles.css";
+import industriesData from "../../content/industries.json";
+import type { Industry } from "./industry";
 import { $ } from "./util";
+
+const industries = industriesData as Industry[];
+
+/** The trade a flyer is for, from "flyer.html?for=barbers". Unknown or missing means the general flyer. */
+export function flyerFor(param: string | null | undefined, items: Industry[] = industries): Industry | undefined {
+  return param ? items.find((i) => i.id === param) : undefined;
+}
 
 /** The site's home address, from the page's canonical link ("https://example.com.au/flyer.html" -> "https://example.com.au/"). */
 export function homeAddress(canonical: string | null | undefined, fallback: string): string {
@@ -28,10 +37,24 @@ async function init() {
   const svg = $<SVGSVGElement>("#flyer-qr");
   if (!svg) return;
   const home = homeAddress($<HTMLLinkElement>('link[rel="canonical"]')?.href, location.href);
-  const { size, path } = await qrPath(home);
+  // A flyer for one trade, like barbers, has its own headline, colours and code to that trade's page.
+  const trade = flyerFor(new URLSearchParams(location.search).get("for"));
+  let target = home;
+  if (trade) {
+    document.documentElement.dataset.trade = trade.trade;
+    $("#flyer-kicker")!.textContent = `For ${trade.name.toLowerCase()} in Adelaide`;
+    $("#flyer-title")!.textContent = trade.flyer;
+    $("#flyer-lede")!.textContent = trade.lede;
+    document.title = `Printable flyer for ${trade.name.toLowerCase()} · Uttam Dhakal`;
+    target = home + trade.file;
+    $(`[data-flyer="${trade.id}"]`)?.setAttribute("aria-current", "page");
+  } else {
+    $('[data-flyer="any"]')?.setAttribute("aria-current", "page");
+  }
+  const { size, path } = await qrPath(target);
   svg.setAttribute("viewBox", `-2 -2 ${size + 4} ${size + 4}`);
   svg.innerHTML = `<path d="${path}"/>`;
-  $("#flyer-url")!.textContent = home.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  $("#flyer-url")!.textContent = target.replace(/^https?:\/\//, "").replace(/\/$/, "");
   $("#flyer-print")?.addEventListener("click", () => window.print());
 }
 

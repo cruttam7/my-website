@@ -5,7 +5,7 @@
  */
 import "./styles.css";
 import { ApiError } from "./api";
-import { filterMessages, messageHtml, visitsChart, type InboxMessage, type Visits } from "./inbox-view";
+import { filterMessages, messageHtml, messagesCsv, visitsChart, type InboxMessage, type Visits } from "./inbox-view";
 import { $ } from "./util";
 
 function init(): void {
@@ -76,6 +76,21 @@ function init(): void {
   });
 
   $("#inbox-refresh")!.addEventListener("click", () => void load());
+  // Every message (not just the ones shown), as a file made in this browser. Nothing extra is sent anywhere.
+  $("#inbox-csv")!.addEventListener("click", () => {
+    if (!items.length) {
+      status.textContent = "No messages to download yet.";
+      return;
+    }
+    const url = URL.createObjectURL(new Blob([messagesCsv(items)], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `website-enquiries-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
   $("#inbox-lock")!.addEventListener("click", () => {
     sessionStorage.removeItem("inbox-key");
     items = [];

@@ -20,6 +20,16 @@
     "keywords": ["phone", "mobile", "iphone", "android", "tablet", "responsive", "computer"]
   },
   {
+    "q": "I already use Fresha, Square or another booking app. Do I have to change?",
+    "a": "No. Keep it. Your site can have a big Book button that opens your booking app, so nothing changes for you or your regulars. If you'd rather have booking built into the site, that's the [site with bookings](services.html?package=bookings#book).",
+    "keywords": ["fresha", "square", "timely", "setmore", "already", "existing", "app", "keep", "switch"]
+  },
+  {
+    "q": "I have Facebook, Instagram and a Google listing. Do I still need a website?",
+    "a": "They're great, and your site works with them, not instead of them. A website is the one place online that you control: your prices, hours and booking in one spot, with no ads for other businesses next to yours. Not sure? Try the [free website check](check.html).",
+    "keywords": ["facebook", "instagram", "tiktok", "social", "listing", "maps", "worth", "necessary", "still"]
+  },
+  {
     "q": "I'm not good with computers. Is that OK?",
     "a": "Yes. I explain things in plain English and keep the tools simple to use.",
     "keywords": ["computers", "technical", "tech", "easy", "simple", "beginner", "understand", "english"]

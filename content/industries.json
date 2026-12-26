@@ -1,0 +1,150 @@
+[
+  {
+    "id": "barbers",
+    "file": "websites-for-barbers.html",
+    "trade": "barber",
+    "name": "Barbers",
+    "who": "a barber",
+    "title": "Websites for barbers in Adelaide · Uttam Dhakal",
+    "description": "Simple websites for Adelaide barbershops: your cuts, prices, hours and bookings or walk-in queue in one place, easy to find on Google and to use on a phone.",
+    "headline": "A website for your barbershop that keeps the chairs busy",
+    "lede": "I'm Uttam, a web developer in Adelaide. I build simple websites for barbers: your cuts, prices, hours and bookings in one place, easy to find on Google and easy to use on a phone.",
+    "flyer": "A website for your barbershop that brings in new customers",
+    "pains": [
+      { "q": "Saturday mornings, the waiting room is packed.", "fix": "Customers can join a walk-in queue from their phone and come in when it's nearly their turn." },
+      { "q": "People ring to ask how much a fade is.", "fix": "Your cuts and prices are on the site, so customers know before they walk in." },
+      { "q": "New people in the area can't find us.", "fix": "A site set up so Google can list it, with your suburb, hours and a map." }
+    ],
+    "features": [
+      "Your cuts and prices, kept up to date",
+      "Opening hours, a map and a tap-to-call button",
+      "A Book button that opens your booking app, or a walk-in queue like the demo",
+      "Photos of your cuts and your shop",
+      "Works well on phones, where most customers look"
+    ],
+    "keepApp": "Already use Fresha, Square or another booking app? Keep it. Your site can have a big Book button that opens it, so nothing changes for you or your regulars.",
+    "demo": {
+      "href": "demo-barber.html",
+      "art": "barber",
+      "title": "Barber walk-in queue",
+      "body": "Customers join the line from their phone and see the wait. The barber calls the next person."
+    },
+    "package": "business",
+    "faq": [
+      { "q": "Can customers still just walk in?", "a": "Yes. The site can show your walk-in hours, and a phone queue like the [barber demo](demo-barber.html) is only there if you want it." },
+      { "q": "Can you put up a price list for every cut?", "a": "Yes. All your cuts and prices go on the site, and I can change them for you later if they change." },
+      { "q": "Will my shop show on Google Maps?", "a": "Google Maps listings come from a free Google Business Profile that you set up in your own name. Your website link goes on that listing, and I can show you how." }
+    ]
+  },
+  {
+    "id": "salons",
+    "file": "websites-for-salons.html",
+    "trade": "nails",
+    "name": "Hair, nail and beauty salons",
+    "who": "a salon owner",
+    "title": "Websites for hair and nail salons in Adelaide · Uttam Dhakal",
+    "description": "Simple websites for Adelaide hair, nail and beauty salons: treatments, prices, photos of your work and online booking in one place, easy to use on a phone.",
+    "headline": "A website for your salon that books clients while you work",
+    "lede": "I'm Uttam, a web developer in Adelaide. I build simple websites for hair, nail and beauty salons: your treatments, prices, photos and booking in one place, easy to use on a phone.",
+    "flyer": "A website for your salon that books clients while you work",
+    "pains": [
+      { "q": "We keep getting double-booked.", "fix": "Customers only ever see times that are really free, like the salon demo." },
+      { "q": "I'm answering messages about prices at 10pm.", "fix": "A clear price list on your site answers the same questions every time." },
+      { "q": "Our Instagram looks great, but people can't find our hours.", "fix": "One place with your hours, address, map and Book button, linked from your Instagram bio." }
+    ],
+    "features": [
+      "Your treatments and prices, easy to read on a phone",
+      "A gallery of your own work",
+      "A Book button that opens your booking app, or online booking like the demo",
+      "Opening hours, a map and a tap-to-call button",
+      "Links to your Instagram, TikTok and Facebook"
+    ],
+    "keepApp": "Already use Fresha, Timely or another booking app? Keep it. Your site can have a big Book button that opens it, so your calendar stays where it is.",
+    "demo": {
+      "href": "demo-salon.html",
+      "art": "salon",
+      "title": "Salon bookings",
+      "body": "Customers only see times that are really free. The salon runs its day from one calendar."
+    },
+    "package": "business",
+    "faq": [
+      { "q": "Can I show photos of my work?", "a": "Yes. A gallery of your own photos is one of the best things a salon site can have. You send me the photos, and I put them up." },
+      { "q": "Can the site link to my Instagram?", "a": "Yes. I can link your Instagram, TikTok and Facebook, and your Instagram bio can link back to your site." },
+      { "q": "Do I have to stop using my booking app?", "a": "No. Your site can send customers straight to the booking app you already use. If you'd rather have booking built into the site, that's the [site with bookings](services.html?package=bookings#book)." }
+    ]
+  },
+  {
+    "id": "takeaways",
+    "file": "websites-for-takeaways.html",
+    "trade": "takeaway",
+    "name": "Takeaways and cafés",
+    "who": "a takeaway or café owner",
+    "title": "Websites for takeaways and cafés in Adelaide · Uttam Dhakal",
+    "description": "Simple websites for Adelaide takeaways and cafés: a menu that's easy to read on a phone, opening hours, a map and pickup orders that come straight to you.",
+    "headline": "A website for your takeaway that's as easy as your menu board",
+    "lede": "I'm Uttam, a web developer in Adelaide. I build simple websites for takeaways and cafés: your menu, hours and pickup orders in one place, easy to read on a phone.",
+    "flyer": "A website for your takeaway with your menu and pickup orders",
+    "pains": [
+      { "q": "The phone rings non-stop at dinner time.", "fix": "Customers see the menu and send a pickup order from their phone, straight to your screen." },
+      { "q": "Our menu online is an old photo.", "fix": "A clear menu on your site that's easy to read on a phone and easy to update." },
+      { "q": "Delivery apps take a cut of every order.", "fix": "Your own site lets regulars order pickup from you directly, next to the apps if you keep them." }
+    ],
+    "features": [
+      "Your menu and prices, easy to read on a phone",
+      "Opening hours, a map and a tap-to-call button",
+      "Pickup orders that come straight to you, like the demo",
+      "Specials and changes you can ask me to update",
+      "Links to Uber Eats or DoorDash if you use them"
+    ],
+    "keepApp": "Already on Uber Eats, DoorDash or Menulog? Keep them. Your site can link to them, next to your own pickup orders.",
+    "demo": {
+      "href": "demo-cafe.html",
+      "art": "cafe",
+      "title": "Café ordering",
+      "body": "Customers order from their phone. The kitchen sees it straight away."
+    },
+    "package": "bookings",
+    "faq": [
+      { "q": "Can customers pay online?", "a": "Not with these packages. Orders come to you and customers pay when they pick up. If you need card payments online, ask me and I'll tell you honestly what it would take." },
+      { "q": "Can I still use Uber Eats or DoorDash?", "a": "Yes. Your site can link to them as well, so customers pick the way that suits them." },
+      { "q": "What if my menu or prices change?", "a": "I update them for you, either on the monthly changes plan or per change. See the [prices](services.html#prices)." }
+    ]
+  },
+  {
+    "id": "tradies",
+    "file": "websites-for-tradies.html",
+    "trade": "trade",
+    "name": "Tradies",
+    "who": "a tradie",
+    "title": "Websites for tradies in Adelaide · Uttam Dhakal",
+    "description": "Simple websites for Adelaide plumbers, electricians and other trades: your services, areas, licence number and quote requests in one place, built for phones.",
+    "headline": "A website that takes quote requests while you're on the tools",
+    "lede": "I'm Uttam, a web developer in Adelaide. I build simple websites for plumbers, electricians and other trades: your services, the areas you cover and quote requests in one place.",
+    "flyer": "A website that takes quote requests while you're on the tools",
+    "pains": [
+      { "q": "I miss calls while I'm on the tools.", "fix": "Customers get a guide price and send the job details, so you can quote when you're free." },
+      { "q": "People want to see my work before they call.", "fix": "A gallery of your jobs and a list of the areas you cover." },
+      { "q": "I get the same 'how much for...' questions all day.", "fix": "Guide prices for common jobs on the site, so the calls you get are serious ones." }
+    ],
+    "features": [
+      "Your services and guide prices",
+      "The suburbs and areas you cover",
+      "Your licence number, shown where customers can see it",
+      "A quote request form that comes to your email",
+      "Photos of your jobs, and a tap-to-call button"
+    ],
+    "keepApp": "Already use a job app like ServiceM8 or Tradify? Keep it. Your site brings the work in, and you keep running jobs the way you do now.",
+    "demo": {
+      "href": "demo-trades.html",
+      "art": "trade",
+      "title": "Plumber quotes and jobs",
+      "body": "Customers get a guide price in seconds. The plumber quotes, books and updates the job."
+    },
+    "package": "business",
+    "faq": [
+      { "q": "Can customers send photos of the job?", "a": "Yes. A quote form can take photos, so you can see the job before you go out or ring back." },
+      { "q": "Can it show the suburbs I cover?", "a": "Yes. A list of the areas you work in helps customers, and helps Google show your site to people nearby." },
+      { "q": "I'm flat out. How much of my time does it take?", "a": "Not much. We have a short free chat, you send me your details and some photos, and I do the rest. [Book a free chat](services.html?package=business#book)." }
+    ]
+  }
+]
