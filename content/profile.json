@@ -1,0 +1,126 @@
+{
+  "name": "Uttam Dhakal",
+  "role": "Web developer",
+  "location": "Adelaide, South Australia",
+  "headline": "Simple websites and tools for small businesses.",
+  "intro": "Hi, I'm Uttam. I make websites, online forms and time-saving tools for small businesses and care providers in Adelaide. I also work in aged and disability care, so I know how busy people are, and I keep things easy to use.",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/uttam-dhakal-04b721243/",
+    "github": "https://github.com/cruttam7"
+  },
+  "stack": [
+    {
+      "group": "IT support",
+      "items": [
+        "Troubleshooting",
+        "Ticketing systems",
+        "User accounts",
+        "Printers and shared mailboxes"
+      ]
+    },
+    {
+      "group": "Systems",
+      "items": [
+        "Windows Server",
+        "Active Directory",
+        "DNS and DHCP",
+        "Group Policy",
+        "Microsoft Intune",
+        "Windows Autopilot"
+      ]
+    },
+    {
+      "group": "Networks and security",
+      "items": [
+        "LAN and WAN",
+        "VPN and remote desktop",
+        "Penetration testing basics",
+        "Incident response basics"
+      ]
+    },
+    {
+      "group": "Web and data",
+      "items": [
+        "Web design",
+        "UX research",
+        "API integration",
+        "Data analysis"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "title": "Business websites",
+      "body": "A clean website that looks good on phones, shows what you do, and has a contact form that actually reaches you."
+    },
+    {
+      "title": "Online forms and bookings",
+      "body": "Simple forms for enquiries, bookings or requests, so you spend less time on the phone and on paperwork."
+    },
+    {
+      "title": "Time-saving tools",
+      "body": "Small tools that do repetitive jobs for you, like sending reminders or sorting information, on a schedule."
+    },
+    {
+      "title": "Tools for care providers",
+      "body": "Practical help with admin, shaped by years of working in aged and disability care, where every minute counts."
+    }
+  ],
+  "experience": [
+    {
+      "period": "Jul 2025 – now",
+      "title": "IT Support Intern",
+      "org": "Preboard",
+      "type": "Internship, Adelaide",
+      "body": "Job Ready program in IT support. I help users through remote tools, manage user accounts, log and escalate support tickets, set up network printers and shared mailboxes, and work with Microsoft Intune and Windows Autopilot."
+    },
+    {
+      "period": "Jul 2022 – now",
+      "title": "Personal Care Assistant",
+      "org": "Bupa Aged Care Morphettville",
+      "type": "Part-time",
+      "body": "Daily care for residents, working with nurses, doctors and families. I keep accurate digital care records and follow safety and infection control standards."
+    },
+    {
+      "period": "Jul 2021 – Apr 2022",
+      "title": "IT Support Assistant",
+      "org": "New Capital College",
+      "type": "Part-time, Tandi, Nepal",
+      "body": "Set up and managed Windows Server 2019, including user accounts and access rules. Fixed hardware, software and network problems and kept the records up to date."
+    }
+  ],
+  "education": [
+    {
+      "period": "Jul 2022 – Aug 2025",
+      "title": "Bachelor of Information Technology",
+      "org": "Federation University Australia, GPA 5.875"
+    },
+    {
+      "period": "2022",
+      "title": "Certificate III in Individual Support",
+      "org": "Ageing and Disability"
+    }
+  ],
+  "training": [
+    {
+      "title": "Windows Server lab",
+      "body": "Built a Windows Server 2022 domain with separate IT, HR and Finance groups, access rules, and secure remote access for staff."
+    },
+    {
+      "title": "GovHack Australia 2024",
+      "body": "Helped build a data project from open government data in a hackathon, working on the backend and API connections."
+    },
+    {
+      "title": "Cyber Security Bootcamp, AustCyber Adelaide 2024",
+      "body": "Hands-on training in penetration testing, phishing simulation and basic incident response."
+    },
+    {
+      "title": "UX research and journey mapping",
+      "body": "Did user research, created personas and drew wireframes to make an app easier to use."
+    },
+    {
+      "title": "3D game development",
+      "body": "Made 3D models, animations and game environments in Blender and Unity."
+    }
+  ]
+}

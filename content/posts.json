@@ -1,0 +1,28 @@
+[
+  {
+    "slug": "why-self-host",
+    "title": "Why this site runs on a laptop at home",
+    "date": "2026-12-25",
+    "tags": ["Self-hosting", "Architecture"],
+    "summary": "One machine, one process, one database file, and no open router ports.",
+    "body": [
+      "This site is a single Node.js process. It serves the built front end and a small API from the same origin, so there is no CORS setup and nothing else to deploy.",
+      "Data lives in one SQLite file. Backups are a file copy, and there is no database server to patch.",
+      "Traffic reaches the server through an outbound tunnel instead of a forwarded port, so the home network is never opened to the internet.",
+      "If the server is offline, the front end falls back to content bundled at build time, so visitors still see the projects."
+    ]
+  },
+  {
+    "slug": "contact-api",
+    "title": "Designing a contact form that resists spam",
+    "date": "2026-12-25",
+    "tags": ["API", "Security"],
+    "summary": "Validation, a honeypot field and per-IP rate limits, with no email address on the page.",
+    "body": [
+      "Every submission is validated on the server with a schema, whatever the browser sent. Bad input gets a clear 400 with the fields that failed.",
+      "A hidden honeypot field catches simple bots. When it is filled, the API answers success but stores nothing, so the bot learns nothing.",
+      "The contact route allows five messages per IP every ten minutes. Messages are stored first and an optional webhook alert is sent after, so an alert failure never loses a message.",
+      "Reading messages needs a bearer token compared in constant time, and the admin route does not exist at all unless a token is configured."
+    ]
+  }
+]
