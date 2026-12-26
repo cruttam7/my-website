@@ -1,7 +1,10 @@
 import type { AddressInfo } from "node:net";
 import { afterEach, describe, expect, it } from "vitest";
 import type { FastifyInstance } from "fastify";
-import { apply, freeTimes, nextDays, seed, type CafeState, type CareState, type SalonState, type TradeState } from "../demo/logic.js";
+import {
+  ANY, apply, freeTimes, nextDays, seed, tableTimes, waitMins,
+  type BarberState, type CafeState, type CareState, type RestaurantState, type SalonState, type TradeState,
+} from "../demo/logic.js";
 import { makeApp } from "./helpers.js";
 
 const now = new Date("2026-12-25T11:00:00Z");
@@ -55,6 +58,40 @@ describe("demo rules", () => {
     s = apply(s, { type: "arrive" }, now);
     s = apply(s, { type: "task", task: "Music" }, now);
     expect(s.events.at(-1)?.text).toBe("Music: done.");
+  });
+
+  it("calls the barber queue in order and keeps the wait honest", () => {
+    let s = seed("barber", now) as BarberState;
+    s = apply(s, { type: "join", name: "Kim", cut: "cut", barber: ANY }, now);
+    const kim = s.queue.at(-1)!;
+    expect(waitMins(s, ANY, kim.id)).toBeGreaterThan(0);
+    // A barber can't take two people at once.
+    expect(() => apply(s, { type: "next", barber: "Dan" }, now)).toThrow(/Finish Dan/);
+    s = apply(s, { type: "finish", barber: "Ravi" }, now);
+    expect(s).toMatchObject({ served: 7, takings: 265 });
+    // Ravi takes the first person who will see him or anyone, skipping someone waiting for Dan.
+    s = apply(s, { type: "next", barber: "Ravi" }, now);
+    expect(s.queue.find((q) => q.chair === "Ravi")?.name).toBe("Leon");
+    s = apply(s, { type: "leave", id: kim.id }, now);
+    expect(s.queue.some((q) => q.id === kim.id)).toBe(false);
+    s = apply(s, { type: "pause" }, now);
+    expect(() => apply(s, { type: "join", name: "Al", cut: "cut", barber: ANY }, now)).toThrow(/paused/);
+  });
+
+  it("never gives two restaurant groups the same table", () => {
+    let s = seed("restaurant", now) as RestaurantState;
+    const day = s.days[0]!;
+    // Tables for six or more are taken for most of the night, so only the edges are offered.
+    expect(tableTimes(s, 8, day)).toEqual([1050, 1230]);
+    s = apply(s, { type: "book", name: "Kim", size: 7, day, start: 1050, note: "  no   nuts " }, now);
+    expect(s.bookings.at(-1)).toMatchObject({ table: "T7", note: "no nuts", mine: true });
+    expect(() => apply(s, { type: "book", name: "Al", size: 7, day, start: 1050 }, now)).toThrow(/just taken/);
+    // A pair gets a small table, not the big one.
+    s = apply(s, { type: "book", name: "Al", size: 2, day, start: 1230 }, now);
+    expect(s.bookings.at(-1)?.table).toBe("T1");
+    expect(() => apply(s, { type: "book", name: "Al", size: 9, day, start: 1230 }, now)).toThrow(/up to 8/);
+    s = apply(s, { type: "close", day, start: 1200 }, now);
+    expect(tableTimes(s, 2, day)).not.toContain(1200);
   });
 });
 

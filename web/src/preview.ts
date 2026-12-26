@@ -1,6 +1,6 @@
 import { $, $$, esc } from "./util";
 
-export type Trade = "trade" | "cafe" | "salon" | "care";
+export type Trade = "trade" | "cafe" | "salon" | "care" | "barber" | "restaurant";
 
 interface Sample {
   label: string;
@@ -44,6 +44,22 @@ export const SAMPLES: Record<Trade, Sample> = {
     button: "Talk to us",
     items: ["At home", "Out and about", "Respite"],
     art: '<rect class="a1" width="200" height="200"/><circle class="a5" cx="142" cy="60" r="34"/><path class="a2" d="M-400 200v-54h400c44-34 84-30 116-6s60 16 84 0h400v60z"/><path class="a3" d="M100 164s-46-27-46-62a25 25 0 0 1 46-14 25 25 0 0 1 46 14c0 35-46 62-46 62z"/><path class="s1" d="M72 104a10 10 0 0 1 10-12"/>',
+  },
+  barber: {
+    label: "barber",
+    line: "Sharp cuts. Short waits.",
+    text: "Join the queue from your phone and walk in when it's your turn.",
+    button: "Join the queue",
+    items: ["Cuts", "Fades", "Beards"],
+    art: '<rect class="a1" width="200" height="200"/><circle class="a5" cx="100" cy="104" r="78"/><rect class="a2" x="82" y="44" width="36" height="112" rx="6"/><path class="a3" d="M82 74 118 56v12L82 86z"/><path class="a3" d="M82 96 118 78v12L82 108z"/><path class="a3" d="M82 118 118 100v12L82 130z"/><path class="a3" d="M82 140 118 122v12L82 152z"/><path class="a3" d="M82 162 118 144v12L82 174z"/><rect class="a4" x="72" y="36" width="56" height="14" rx="7"/><rect class="a4" x="72" y="150" width="56" height="14" rx="7"/><circle class="a4" cx="100" cy="27" r="8"/><rect class="a4" x="94" y="164" width="12" height="14"/>',
+  },
+  restaurant: {
+    label: "restaurant",
+    line: "Your table is ready.",
+    text: "Seasonal food, good wine and a table kept just for you.",
+    button: "Book a table",
+    items: ["Menu", "Bookings", "Functions"],
+    art: '<rect class="a1" width="200" height="200"/><circle class="a5" cx="100" cy="104" r="78"/><circle class="a2" cx="100" cy="104" r="48"/><circle class="s3" cx="100" cy="104" r="32"/><path class="s4" d="M30 50v26a10 10 0 0 0 20 0V50M40 50v108"/><path class="a4" d="M170 48c-14 8-18 32-18 52h9v58h9z"/>',
   },
 };
 

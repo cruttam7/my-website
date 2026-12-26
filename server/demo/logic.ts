@@ -1,8 +1,8 @@
 /**
- * The rules behind the four working demos. No server or browser code in here, so the same rules run
+ * The rules behind the working demos. No server or browser code in here, so the same rules run
  * on the server (saved, live on every screen) and in the browser if the server can't be reached.
  */
-export const KINDS = ["cafe", "trade", "salon", "care"] as const;
+export const KINDS = ["cafe", "trade", "salon", "care", "barber", "restaurant"] as const;
 export type Kind = (typeof KINDS)[number];
 export const isKind = (v: unknown): v is Kind => KINDS.includes(v as Kind);
 
@@ -58,7 +58,30 @@ export interface CareEvent { id: number; at: string; text: string }
 export interface CareRequest { id: number; at: string; text: string; seen: boolean }
 export interface CareState extends Base { kind: "care"; visit: "due" | "here" | "done"; done: string[]; events: CareEvent[]; requests: CareRequest[] }
 
-export type DemoState = CafeState | TradeState | SalonState | CareState;
+/* ---------- Barber: an online walk-in queue ---------- */
+export const CUTS = [
+  { id: "cut", name: "Haircut", mins: 30, price: 35 },
+  { id: "fade", name: "Skin fade", mins: 40, price: 45 },
+  { id: "beard", name: "Beard trim", mins: 15, price: 20 },
+] as const;
+export const BARBERS = ["Dan", "Ravi"] as const;
+export const ANY = "Anyone";
+export interface QueueEntry { id: number; name: string; cut: string; barber: string; chair: string | null; at: string; mine: boolean }
+export interface BarberState extends Base { kind: "barber"; queue: QueueEntry[]; open: boolean; served: number; takings: number }
+
+/* ---------- Restaurant: table bookings ---------- */
+export const TABLES = [
+  { id: "T1", seats: 2 }, { id: "T2", seats: 2 }, { id: "T3", seats: 2 },
+  { id: "T4", seats: 4 }, { id: "T5", seats: 4 }, { id: "T6", seats: 6 }, { id: "T7", seats: 8 },
+] as const;
+/** Booking times from 5:30 pm to 8:30 pm. A table is kept for 90 minutes. */
+export const SITTINGS: readonly number[] = [1050, 1080, 1110, 1140, 1170, 1200, 1230];
+export const STAY = 90;
+export const MOST = 8;
+export interface TableBooking { id: number; name: string; size: number; day: string; start: number; table: string; note: string; seated: boolean; mine: boolean }
+export interface RestaurantState extends Base { kind: "restaurant"; bookings: TableBooking[]; days: string[]; closed: string[] }
+
+export type DemoState = CafeState | TradeState | SalonState | CareState | BarberState | RestaurantState;
 
 /* ---------- Helpers ---------- */
 const MAX = 40;
@@ -89,6 +112,40 @@ export function freeTimes(s: SalonState, stylist: string, day: string, mins: num
   }
   return out;
 }
+
+/** People still waiting, in the order they joined. */
+export const waiting = (s: BarberState) => s.queue.filter((q) => !q.chair);
+
+const cutMins = (id: string) => CUTS.find((c) => c.id === id)?.mins ?? 30;
+
+/**
+ * Roughly how long until a chair is free for someone who wants this barber (or anyone),
+ * counting the people already in the chairs and everyone ahead in the line. Rounded to 5 minutes.
+ */
+export function waitMins(s: BarberState, barber: string, beforeId = Infinity): number {
+  const free: Record<string, number> = {};
+  for (const b of BARBERS) {
+    const sat = s.queue.find((q) => q.chair === b);
+    free[b] = sat ? Math.ceil(cutMins(sat.cut) / 2) : 0;
+  }
+  for (const q of waiting(s).filter((x) => x.id < beforeId)) {
+    const who: string = q.barber === ANY ? BARBERS.reduce((a, b) => ((free[b] ?? 0) < (free[a] ?? 0) ? b : a)) : q.barber;
+    free[who] = (free[who] ?? 0) + cutMins(q.cut);
+  }
+  const mins = barber === ANY ? Math.min(...BARBERS.map((b) => free[b] ?? 0)) : (free[barber] ?? 0);
+  return Math.round(mins / 5) * 5;
+}
+
+/** The smallest free table that fits the group at that time, or null if there isn't one. */
+export function tableFor(s: RestaurantState, size: number, day: string, start: number): string | null {
+  if (s.closed.includes(`${day}@${start}`)) return null;
+  const busy = new Set(s.bookings.filter((b) => b.day === day && Math.abs(b.start - start) < STAY).map((b) => b.table));
+  return TABLES.find((t) => t.seats >= size && !busy.has(t.id))?.id ?? null;
+}
+
+/** Times a group of this size can still book on that day. */
+export const tableTimes = (s: RestaurantState, size: number, day: string): number[] =>
+  SITTINGS.filter((t) => tableFor(s, size, day, t) !== null);
 
 export function estimate(jobId: string, urgent: boolean): { low: number; high: number } {
   const job = JOBS.find((j) => j.id === jobId);
@@ -138,6 +195,22 @@ export function seed(kind: Kind, now: Date): DemoState {
       return { kind, v: 1, next: 2, visit: "due", done: [], requests: [], events: [
         { id: 1, at: ago(1440), text: "Visit finished. Joan beat everyone at cards." },
       ] };
+    case "barber":
+      return { kind, v: 1, next: 5, open: true, served: 6, takings: 230, queue: [
+        { id: 1, name: "Josh", cut: "fade", barber: "Dan", chair: "Dan", at: ago(18), mine: false },
+        { id: 2, name: "Ahmed", cut: "cut", barber: "Ravi", chair: "Ravi", at: ago(12), mine: false },
+        { id: 3, name: "Leon", cut: "beard", barber: ANY, chair: null, at: ago(7), mine: false },
+        { id: 4, name: "Chris", cut: "cut", barber: "Dan", chair: null, at: ago(3), mine: false },
+      ] };
+    case "restaurant":
+      return { kind, v: 1, next: 7, days, closed: [], bookings: [
+        { id: 1, name: "Nguyen", size: 2, day: days[0]!, start: 1080, table: "T1", note: "", seated: false, mine: false },
+        { id: 2, name: "Rossi", size: 4, day: days[0]!, start: 1110, table: "T4", note: "One gluten free", seated: false, mine: false },
+        { id: 3, name: "Patel", size: 6, day: days[0]!, start: 1140, table: "T6", note: "Birthday", seated: false, mine: false },
+        { id: 4, name: "Walsh", size: 8, day: days[0]!, start: 1140, table: "T7", note: "", seated: false, mine: false },
+        { id: 5, name: "Kaur", size: 3, day: days[0]!, start: 1170, table: "T5", note: "Highchair please", seated: false, mine: false },
+        { id: 6, name: "Brooks", size: 2, day: days[1]!, start: 1110, table: "T1", note: "", seated: false, mine: false },
+      ] };
   }
 }
 
@@ -150,7 +223,9 @@ export function apply<S extends DemoState>(state: S, action: unknown, now: Date)
   if (s.kind === "cafe") cafe(s, a, at);
   else if (s.kind === "trade") trade(s, a, at);
   else if (s.kind === "salon") salon(s, a);
-  else care(s, a, at);
+  else if (s.kind === "care") care(s, a, at);
+  else if (s.kind === "barber") barber(s, a, at);
+  else restaurant(s, a);
   return s as S;
 }
 
@@ -296,6 +371,85 @@ function care(s: CareState, a: Input, at: string): void {
     case "seen":
       find(s.requests, a.id).seen = true;
       return;
+  }
+  throw new DemoError("Sorry, that didn't work.");
+}
+
+function barber(s: BarberState, a: Input, at: string): void {
+  switch (a.type) {
+    case "join": {
+      if (!s.open) throw new DemoError("The online queue is paused right now. Walk-ins are still welcome.");
+      room(s.queue);
+      const cut = CUTS.find((c) => c.id === a.cut);
+      if (!cut) throw new DemoError("Please choose what you'd like done.");
+      const who = a.barber === ANY ? ANY : BARBERS.find((b) => b === a.barber);
+      if (!who) throw new DemoError("Please choose a barber, or anyone.");
+      const name = text(a.name, "your name", 24);
+      s.queue.push({ id: s.next++, name, cut: cut.id, barber: who, chair: null, at, mine: true });
+      return;
+    }
+    case "next": {
+      const chair = BARBERS.find((b) => b === a.barber);
+      if (!chair) throw new DemoError("Please choose a chair.");
+      if (s.queue.some((q) => q.chair === chair)) throw new DemoError(`Finish ${chair}'s customer first.`);
+      const up = waiting(s).find((q) => q.barber === chair || q.barber === ANY);
+      if (!up) throw new DemoError(`Nobody is waiting for ${chair} right now.`);
+      up.chair = chair;
+      return;
+    }
+    case "finish": {
+      const sat = s.queue.find((q) => q.chair === a.barber);
+      if (!sat) throw new DemoError("That chair is already empty.");
+      s.queue = s.queue.filter((q) => q !== sat);
+      s.served += 1;
+      s.takings += CUTS.find((c) => c.id === sat.cut)?.price ?? 0;
+      return;
+    }
+    case "leave": {
+      const q = find(s.queue, a.id);
+      if (q.chair) throw new DemoError("You're already in the chair.");
+      s.queue = s.queue.filter((x) => x !== q);
+      return;
+    }
+    case "pause":
+      s.open = !s.open;
+      return;
+  }
+  throw new DemoError("Sorry, that didn't work.");
+}
+
+function restaurant(s: RestaurantState, a: Input): void {
+  switch (a.type) {
+    case "book": {
+      room(s.bookings);
+      const size = Number(a.size);
+      if (!Number.isInteger(size) || size < 1 || size > MOST) throw new DemoError(`Please choose how many people, up to ${MOST}.`);
+      if (!s.days.includes(String(a.day))) throw new DemoError("Please choose a day.");
+      if (typeof a.start !== "number" || !SITTINGS.includes(a.start)) throw new DemoError("Please choose a time.");
+      const name = text(a.name, "a name for the booking", 24);
+      const note = typeof a.note === "string" ? a.note.replace(/\s+/g, " ").trim().slice(0, 60) : "";
+      // Checked again at the moment of saving, so two groups can't get the same table.
+      const table = tableFor(s, size, String(a.day), a.start);
+      if (!table) throw new DemoError("Sorry, that time was just taken. Please choose another.");
+      s.bookings.push({ id: s.next++, name, size, day: String(a.day), start: a.start, table, note, seated: false, mine: true });
+      return;
+    }
+    case "seat": {
+      const b = find(s.bookings, a.id);
+      b.seated = !b.seated;
+      return;
+    }
+    case "cancel": {
+      const b = find(s.bookings, a.id);
+      s.bookings = s.bookings.filter((x) => x !== b);
+      return;
+    }
+    case "close": {
+      if (!s.days.includes(String(a.day)) || !SITTINGS.includes(a.start as number)) throw new DemoError("Please choose a time.");
+      const key = `${String(a.day)}@${String(a.start)}`;
+      s.closed = s.closed.includes(key) ? s.closed.filter((k) => k !== key) : [...s.closed, key];
+      return;
+    }
   }
   throw new DemoError("Sorry, that didn't work.");
 }

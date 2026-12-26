@@ -1,6 +1,7 @@
 import {
-  clock, CLOSE, estimate, freeTimes, JOB_STEPS, JOBS, MENU, OPEN, ORDER_STEPS, SERVICES, SLOT, STYLISTS, TASKS,
-  type CafeState, type CareState, type DemoState, type SalonState, type TradeState,
+  ANY, BARBERS, clock, CLOSE, CUTS, estimate, freeTimes, JOB_STEPS, JOBS, MENU, MOST, OPEN, ORDER_STEPS, SERVICES, SITTINGS, SLOT,
+  STYLISTS, TABLES, tableTimes, TASKS, waiting, waitMins,
+  type BarberState, type CafeState, type CareState, type DemoState, type RestaurantState, type SalonState, type TradeState,
 } from "../../server/demo/logic";
 import { html, raw, type Raw } from "./util";
 
@@ -211,10 +212,126 @@ function careWorker(s: CareState, d: Draft): string {
       ${raw(button({ type: "finish" }, "Finish visit", "quiet"))}`)}`;
 }
 
+/* ---------- Barber ---------- */
+const cutName = (id: string) => CUTS.find((c) => c.id === id)?.name ?? "";
+const mins = (m: number) => (m <= 0 ? "No wait" : `About ${m} min`);
+
+function barberCustomer(s: BarberState, d: Draft): string {
+  const mine = s.queue.find((q) => String(q.id) === d.mine);
+  if (d.mine && !mine) {
+    return html`<h3>You're off the list</h3><p>Thanks for coming in. If you didn't get your cut, join again any time.</p><button type="button" class="d-btn" data-clear>Join the queue</button>`;
+  }
+  if (mine) {
+    if (mine.chair) {
+      return html`<h3>${mine.chair} is ready for you</h3><p class="d-guide">Head to ${mine.chair}'s chair, ${mine.name}.</p><p>${cutName(mine.cut)}.</p>`;
+    }
+    // Someone waiting only for the other barber isn't really ahead of you.
+    const ahead = waiting(s).filter((q) => q.id < mine.id && (mine.barber === ANY || q.barber === ANY || q.barber === mine.barber)).length;
+    return html`
+      <h3>You're in the queue, ${mine.name}</h3>
+      <p class="d-price">${ahead ? `${ahead} ahead` : "You're next"}</p>
+      <p>${mins(waitMins(s, mine.barber, mine.id))} until a chair is free. ${cutName(mine.cut)} with ${mine.barber === ANY ? "whoever is free first" : mine.barber}.</p>
+      <p class="d-tip">Wait wherever you like. This page changes when it's your turn.</p>
+      ${raw(button({ type: "leave", id: mine.id }, "Leave the queue", "quiet"))}`;
+  }
+  if (!s.open) {
+    return html`<h3>Online queue paused</h3><p class="d-guide">We're flat out right now. Walk-ins are still welcome, or check back soon.</p>`;
+  }
+  const now: Draft = { cut: CUTS[0].id, barber: ANY, ...d };
+  return html`
+    <h3>Join the queue</h3>
+    <p class="d-guide" aria-live="polite">${mins(waitMins(s, now.barber!))} wait right now</p>
+    <h4>What are you after?</h4>
+    <div class="d-picks">${each(CUTS, (c) => pick(now, "cut", c.id, c.name, `$${c.price}, ${c.mins} min`))}</div>
+    <h4>Who with?</h4>
+    <div class="d-picks three">${each([ANY, ...BARBERS], (b) => pick(now, "barber", b, b, mins(waitMins(s, b)).replace("About ", "")))}</div>
+    <form data-form="join">
+      ${raw(field(d, "name", "Your name", "A made-up name is fine"))}
+      <button class="d-btn">Join the queue</button>
+    </form>`;
+}
+
+function barberOwner(s: BarberState): string {
+  const line = waiting(s);
+  return html`
+    <div class="d-stats"><p><b>${line.length}</b> waiting</p><p><b>${s.served}</b> cuts</p><p><b>$${s.takings}</b> today</p></div>
+    <div class="d-tickets">${each(BARBERS, (b) => {
+      const sat = s.queue.find((q) => q.chair === b);
+      return html`<article class="d-ticket ${sat ? "s1" : "s0"}">
+        <header><b>${b}'s chair</b><span>${sat ? "Busy" : "Free"}</span></header>
+        ${sat
+          ? raw(html`<p>${sat.name}, ${cutName(sat.cut).toLowerCase()}</p>${raw(button({ type: "finish", barber: b }, "Done"))}`)
+          : raw(html`<p>Ready for the next person.</p>${raw(button({ type: "next", barber: b }, "Call next"))}`)}
+      </article>`;
+    })}</div>
+    <h4>The line</h4>
+    <ol class="d-feed d-line">${each(line, (q, i) => html`<li><time>${i + 1}</time><span><b>${q.name}</b>, ${cutName(q.cut).toLowerCase()}${q.barber === ANY ? "" : `, wants ${q.barber}`}${q.mine ? " (joined online)" : ""}</span>
+      <button type="button" class="d-x" data-act="${JSON.stringify({ type: "leave", id: q.id })}" aria-label="Take ${q.name} off the list">×</button></li>`)}</ol>
+    ${when(!line.length, () => html`<p class="d-empty">Nobody waiting. People who join online appear here.</p>`)}
+    ${raw(button({ type: "pause" }, s.open ? "Pause the online queue" : "Open the online queue", "quiet"))}
+    <p class="d-tip">Pausing stops new people joining online when you're flat out.</p>`;
+}
+
+/* ---------- Restaurant ---------- */
+const people = (n: number) => `${n} ${n === 1 ? "person" : "people"}`;
+
+function restaurantCustomer(s: RestaurantState, d: Draft): string {
+  const mine = s.bookings.find((b) => String(b.id) === d.mine);
+  if (d.mine && !mine) {
+    return html`<h3>Your booking was cancelled</h3><p>The restaurant had to cancel. Please choose another time.</p><button type="button" class="d-btn" data-clear>Book again</button>`;
+  }
+  if (mine) {
+    return html`
+      <h3>See you soon, ${mine.name}</h3>
+      <p class="d-price">${clock(mine.start)}</p>
+      <p>${dayName(mine.day, true)}, table for ${people(mine.size)}.${mine.note ? ` We've noted: ${mine.note}.` : ""}</p>
+      ${when(mine.seated, () => html`<p class="d-guide">You're seated. Enjoy your meal.</p>`)}
+      ${when(!mine.seated, () => button({ type: "cancel", id: mine.id }, "Cancel booking", "quiet"))}`;
+  }
+  const size = Math.min(MOST, Math.max(1, Number(d.size) || 2));
+  const day = d.day ?? s.days[0]!;
+  const free = tableTimes(s, size, day);
+  const now: Draft = { ...d, size: String(size), day };
+  return html`
+    <h3>Book a table</h3>
+    <h4>How many people?</h4>
+    <div class="d-picks four">${each(Array.from({ length: MOST }, (_, i) => i + 1), (n) => pick(now, "size", String(n), String(n)))}</div>
+    <h4>Day</h4>
+    <div class="d-picks three">${each(s.days, (x) => pick(now, "day", x, dayName(x)))}</div>
+    <h4>Free times</h4>
+    <div class="d-picks three times">${each(free, (t) => pick(now, "start", String(t), clock(t)))}</div>
+    ${when(!free.length, () => html`<p class="d-empty">No tables left for ${people(size)} that night. Try another day.</p>`)}
+    <form data-form="table">
+      ${raw(field(d, "name", "Name for the booking", "A made-up name is fine"))}
+      ${raw(field(d, "note", "Allergies or requests (optional)", "One vegetarian", 60))}
+      <button class="d-btn">Book table</button>
+    </form>`;
+}
+
+function restaurantOwner(s: RestaurantState, d: Draft): string {
+  const day = d.ownerDay ?? s.days[0]!;
+  const list = s.bookings.filter((b) => b.day === day).sort((a, b) => a.start - b.start || a.table.localeCompare(b.table));
+  return html`
+    <div class="d-picks three">${each(s.days, (x) => pick({ ownerDay: day }, "ownerDay", x, dayName(x)))}</div>
+    <div class="d-stats d-stats-gap"><p><b>${list.length}</b> bookings</p><p><b>${list.reduce((t, b) => t + b.size, 0)}</b> guests</p><p><b>${TABLES.length}</b> tables</p></div>
+    <div class="d-tickets">${each(list, (b) => html`
+      <article class="d-ticket ${b.mine ? "s0" : ""}">
+        <header><b>${clock(b.start)} · ${b.name}</b><span>${b.table}</span></header>
+        <p>${people(b.size)}${b.note ? `. ${b.note}` : ""}</p>
+        <div class="d-picks two">${raw(button({ type: "seat", id: b.id }, b.seated ? "Seated" : "Seat them", b.seated ? "quiet" : ""))}${raw(button({ type: "cancel", id: b.id }, "Cancel", "quiet"))}</div>
+      </article>`)}</div>
+    ${when(!list.length, () => html`<p class="d-empty">No bookings yet for this day.</p>`)}
+    <h4>Stop online bookings at a time</h4>
+    <div class="d-picks four">${each(SITTINGS, (t) => html`<button type="button" class="d-pick" data-act="${JSON.stringify({ type: "close", day, start: t })}" aria-pressed="${s.closed.includes(`${day}@${t}`)}">${clock(t)}</button>`)}</div>
+    <p class="d-tip">Tap a time to stop taking bookings then, for a private event or a short-staffed night.</p>`;
+}
+
 export function customerView(s: DemoState, d: Draft): string {
   if (s.kind === "cafe") return cafeCustomer(s, d);
   if (s.kind === "trade") return tradeCustomer(s, d);
   if (s.kind === "salon") return salonCustomer(s, d);
+  if (s.kind === "barber") return barberCustomer(s, d);
+  if (s.kind === "restaurant") return restaurantCustomer(s, d);
   return careFamily(s, d);
 }
 
@@ -222,5 +339,7 @@ export function ownerView(s: DemoState, d: Draft): string {
   if (s.kind === "cafe") return cafeOwner(s);
   if (s.kind === "trade") return tradeOwner(s, d);
   if (s.kind === "salon") return salonOwner(s, d);
+  if (s.kind === "barber") return barberOwner(s);
+  if (s.kind === "restaurant") return restaurantOwner(s, d);
   return careWorker(s, d);
 }

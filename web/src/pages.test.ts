@@ -37,6 +37,15 @@ describe("trust basics", () => {
     }
   });
 
+  it("lists every demo on the demos page and links each from the others", () => {
+    const demos = pages.filter((f) => f.startsWith("demo-"));
+    expect(demos.length).toBeGreaterThanOrEqual(6);
+    for (const page of demos) {
+      expect(read("demos.html"), page).toContain(`href="${page}"`);
+      for (const other of demos.filter((f) => f !== page)) expect(read(other), `${other} links ${page}`).toContain(`href="${page}"`);
+    }
+  });
+
   it("keeps placeholders out of what visitors can read", () => {
     for (const page of [...pages, "partials/footer.html", "partials/header.html"]) {
       const visible = read(page).replace(/<!--[\s\S]*?-->/g, "");

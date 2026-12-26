@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-trade="restaurant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurant table bookings demo · Uttam Dhakal</title>
+    <meta name="description" content="Customers see the times that really have a table and book in seconds. The restaurant sees the night at a glance." />
+    <meta name="theme-color" content="#1f46d8" />
+    <meta property="og:title" content="Restaurant table bookings demo · Uttam Dhakal" />
+    <meta property="og:description" content="Customers see the times that really have a table and book in seconds. The restaurant sees the night at a glance." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://uttam-portfolio.tail5d8148.ts.net/demo-restaurant.html" />
+    <meta property="og:image" content="https://uttam-portfolio.tail5d8148.ts.net/img/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script type="module" src="./src/main.ts"></script>
+    <script type="module" src="./src/demo.ts"></script>
+  </head>
+  <body>
+    <!--header-->
+
+    <main id="main">
+      <section class="demo-head">
+        <div class="wrap">
+          <p class="demo-tag">Demo · Olive Lane Kitchen is a made-up restaurant</p>
+          <h1>Fill your tables, not your phone line</h1>
+          <p class="lede">Customers see the times that really have a table and book in seconds. The restaurant sees the night at a glance.</p>
+        </div>
+      </section>
+
+      <section class="demo-area">
+        <div class="wrap">
+          <div class="demo" id="demo" data-kind="restaurant" data-show="customer">
+            <div class="demo-tools">
+              <fieldset class="chips small demo-sides">
+                <legend class="vh">Which side to see</legend>
+                <label><input type="radio" name="side" value="customer" checked /><span>Customer</span></label>
+                <label><input type="radio" name="side" value="owner" /><span>Restaurant</span></label>
+              </fieldset>
+              <button type="button" class="tool" id="demo-share">Use two screens</button>
+              <button type="button" class="tool" id="demo-reset">Start again</button>
+            </div>
+            <div class="share-box" id="share-box" hidden></div>
+            <div class="demo-panes">
+              <section class="device phone side-customer" aria-label="Customer's phone">
+                <h2>Customer's phone</h2>
+                <div class="screen"><p class="shop">Olive Lane Kitchen</p><div class="pane" id="pane-customer"></div></div>
+              </section>
+              <section class="device side-owner" aria-label="Restaurant's screen">
+                <h2>Restaurant's screen</h2>
+                <div class="screen"><p class="shop">Olive Lane Kitchen</p><div class="pane" id="pane-owner"></div></div>
+              </section>
+            </div>
+            <div class="demo-bar" id="demo-bar" hidden><p id="demo-say" role="status"></p><button type="button" class="btn pop" id="demo-flip"></button></div>
+            <p class="note" id="demo-mode"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <h2>What this does for a business</h2>
+          <div class="rows">
+            <div class="row"><h3>Bookings while you're in service</h3><p>Customers book any time of day without ringing during the dinner rush.</p></div>
+            <div class="row"><h3>Only tables that really fit</h3><p>Each group gets the smallest free table that seats them, so a pair never takes the table for eight.</p></div>
+            <div class="row"><h3>Allergies written down</h3><p>Requests come in with the booking, so the kitchen knows before the guests sit down.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="wrap">
+          <h2>Want one like this?</h2>
+          <p>Yours would have your name, your prices and only the parts you need.</p>
+          <a class="btn pop" href="contact.html">Ask me about it</a>
+          <ul class="other-demos"><li><a href="demo-cafe.html">Café ordering</a></li><li><a href="demo-salon.html">Salon bookings</a></li><li><a href="demo-barber.html">Barber walk-in queue</a></li><li><a href="demo-trades.html">Plumber quotes and jobs</a></li><li><a href="demo-care.html">Care visit updates</a></li></ul>
+        </div>
+      </section>
+    </main>
+
+    <!--footer-->
+  </body>
+</html>

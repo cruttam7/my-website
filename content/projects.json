@@ -62,7 +62,7 @@
   {
     "slug": "portfolio-platform",
     "title": "This website",
-    "summary": "My own website, with four working demos, running on an old laptop at home that I set up as a server.",
+    "summary": "My own website, with six working demos, running on an old laptop at home that I set up as a server.",
     "problem": "My old website was a few unfinished pages, there was no safe way to contact me, and paying for hosting adds a monthly bill.",
     "solution": "I rebuilt it from scratch: a contact form that blocks spam and emails me each message, working demos with live updates between screens, and a home server that starts everything on boot and restarts it if anything stops.",
     "result": "A fast, tested website that costs nothing to host, with no router ports opened.",

@@ -1,4 +1,4 @@
-import { isKind, SERVICES, STYLISTS } from "../../server/demo/logic";
+import { ANY, CUTS, isKind, SERVICES, STYLISTS } from "../../server/demo/logic";
 import { DemoLink } from "./demo-link";
 import { cart, customerView, ownerView, type Draft } from "./demo-views";
 import { $, $$ } from "./util";
@@ -10,6 +10,8 @@ const WORDS = {
   trade: { customer: "the customer", owner: "the tradie", sent: "Your request just reached the tradie.", done: "Your customer can see that already." },
   salon: { customer: "the customer", owner: "the salon", sent: "You're in the salon's calendar.", done: "Your customer can see that already." },
   care: { customer: "the family", owner: "the care worker", sent: "Your message just reached Sofia.", done: "The family can see that already." },
+  barber: { customer: "the customer", owner: "the barber", sent: "You're on the barber's list.", done: "Your customer can see that already." },
+  restaurant: { customer: "the customer", owner: "the restaurant", sent: "Your table is in the restaurant's book.", done: "Your customer can see that already." },
 };
 
 function start(): void {
@@ -76,8 +78,8 @@ function start(): void {
       return tell(problem);
     }
     for (const key of clear) delete drafts[side][key];
-    if (["order", "request", "book"].includes(String(action.type))) drafts.customer = { urgent: "no", mine: String(newest) };
-    if (side === "customer" && action.type === "cancel") delete drafts.customer.mine;
+    if (["order", "request", "book", "join"].includes(String(action.type))) drafts.customer = { urgent: "no", mine: String(newest) };
+    if (side === "customer" && ["cancel", "leave"].includes(String(action.type))) delete drafts.customer.mine;
     draw();
     try {
       sessionStorage.setItem("demo", kind);
@@ -99,7 +101,7 @@ function start(): void {
       if (b.dataset.act) return void run(JSON.parse(b.dataset.act), side);
       if (b.dataset.pick) {
         draft()[b.dataset.pick] = b.dataset.value!;
-        if (["service", "stylist", "day"].includes(b.dataset.pick)) delete draft().start;
+        if (["service", "stylist", "day", "size"].includes(b.dataset.pick)) delete draft().start;
         draw();
       } else if (b.dataset.qty) {
         const key = `q-${b.dataset.qty}`;
@@ -126,6 +128,16 @@ function start(): void {
             {
               type: "book", name: d.name, service: d.service ?? SERVICES[0].id, stylist: d.stylist ?? STYLISTS[0],
               day: d.day ?? (link.state.kind === "salon" ? link.state.days[0] : ""), start: d.start ? Number(d.start) : undefined,
+            },
+            side,
+          );
+        case "join":
+          return void run({ type: "join", name: d.name, cut: d.cut ?? CUTS[0].id, barber: d.barber ?? ANY }, side);
+        case "table":
+          return void run(
+            {
+              type: "book", name: d.name, size: Number(d.size ?? 2), note: d.note ?? "",
+              day: d.day ?? (link.state.kind === "restaurant" ? link.state.days[0] : ""), start: d.start ? Number(d.start) : undefined,
             },
             side,
           );
