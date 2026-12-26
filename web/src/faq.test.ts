@@ -1,0 +1,37 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import faqData from "../../content/faq.json";
+import { faqHtml, linkify, plain, type FaqItem } from "./faq";
+
+const faq = faqData as FaqItem[];
+
+describe("common questions", () => {
+  it("has a question and answer for every item", () => {
+    expect(faq.length).toBeGreaterThan(5);
+    for (const item of faq) {
+      expect(item.q.trim().length, item.q).toBeGreaterThan(5);
+      expect(item.a.trim().length, item.q).toBeGreaterThan(5);
+    }
+  });
+
+  it("turns links to the site's own pages into links, and escapes everything else", () => {
+    expect(linkify("See [prices](services.html#prices).")).toBe('See <a href="services.html#prices">prices</a>.');
+    expect(linkify("<b>hi</b> & [x](#book)")).toBe('&lt;b&gt;hi&lt;/b&gt; &amp; <a href="#book">x</a>');
+    expect(linkify("[bad](https://example.com)")).toBe("[bad](https://example.com)");
+    expect(linkify("[bad](javascript:alert(1))")).not.toContain("<a");
+  });
+
+  it("strips link markup for plain text", () => {
+    expect(plain("See [prices](services.html#prices).")).toBe("See prices.");
+  });
+
+  it("builds into the services page, where every link works", () => {
+    const out = faqHtml(faq);
+    for (const item of faq) expect(out).toContain(`<summary>${item.q.replace(/'/g, "&#39;")}</summary>`);
+    expect(out).not.toContain("](");
+    expect(readFileSync(resolve(import.meta.dirname, "..", "services.html"), "utf8")).toContain("<!--faq-->");
+    const pages = new Set(["services.html", "demos.html", "work.html", "contact.html", "privacy.html"]);
+    for (const [, page] of out.matchAll(/href="([a-z-]+\.html)/g)) expect(pages.has(page!), page).toBe(true);
+  });
+});
