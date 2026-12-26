@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import faqData from "../../content/faq.json";
@@ -35,7 +35,8 @@ describe("common questions", () => {
     for (const item of faq) expect(out).toContain(`<summary>${item.q.replace(/'/g, "&#39;")}</summary>`);
     expect(out).not.toContain("](");
     expect(readFileSync(resolve(import.meta.dirname, "..", "services.html"), "utf8")).toContain("<!--faq-->");
-    const pages = new Set(["services.html", "demos.html", "work.html", "contact.html", "privacy.html"]);
+    // Every linked page must be a real page of the site.
+    const pages = new Set(readdirSync(resolve(import.meta.dirname, "..")).filter((f) => f.endsWith(".html")));
     for (const [, page] of out.matchAll(/href="([a-z-]+\.html)/g)) expect(pages.has(page!), page).toBe(true);
   });
 });

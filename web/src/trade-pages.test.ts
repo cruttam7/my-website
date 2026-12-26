@@ -65,7 +65,7 @@ describe("pages for each kind of business", () => {
   it("fills the cards and pages, and stops on an unknown page", () => {
     const html = fillIndustries("<!--industries--><!--industry:tradies-->", industries);
     for (const item of industries) expect(industryCardsHtml(industries)).toContain(`href="${item.file}"`);
-    expect(html).toContain(industries.find((i) => i.id === "tradies")!.headline);
+    expect(html).toContain(industries.find((i) => i.id === "tradies")!.headline.replace(/'/g, "&#39;"));
     expect(() => fillIndustries("<!--industry:dentists-->", industries)).toThrow(/dentists/);
   });
 
