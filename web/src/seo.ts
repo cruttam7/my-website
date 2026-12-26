@@ -1,3 +1,6 @@
+import { plain, type FaqItem } from "./faq";
+import { startingPrice } from "./prices";
+
 /** Search-engine basics, added to every page at build time (see vite.config.ts).
  *  The site's address lives in content/site.json (or the SITE_URL setting), so moving to a
  *  new web address later means changing it in one place and rebuilding. */
@@ -24,8 +27,9 @@ export interface Pricing {
 }
 
 /** Demo pages show made-up businesses, so search engines are asked not to list them.
- *  The 404 page isn't a real page either. Links on them are still followed. */
-export const isHidden = (file: string) => file.startsWith("demo-") || file === "404.html";
+ *  The 404 page isn't a real page either, and the inbox and flyer are only for Uttam.
+ *  Links on them are still followed. */
+export const isHidden = (file: string) => file.startsWith("demo-") || ["404.html", "inbox.html", "flyer.html"].includes(file);
 
 /** The path a page is served at: "/" for the home page, "/about.html" for the rest. */
 export const pagePath = (file: string) => (file === "index.html" ? "/" : `/${file}`);
@@ -38,10 +42,26 @@ const attr = (value: string) => value.replace(/&/g, "&amp;").replace(/"/g, "&quo
 const jsonScript = (data: unknown) =>
   `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
 
-/** Turns "From $1,490" into 1490, or undefined when there's no number. */
-export function startingPrice(price: string): number | undefined {
-  const match = /\$\s?([\d,]+(?:\.\d+)?)/.exec(price);
-  return match?.[1] ? Number(match[1].replace(/,/g, "")) : undefined;
+export { startingPrice };
+
+/** The common questions as structured data, so search engines can match a question to its answer. */
+function faqPage(site: Site, items: FaqItem[]) {
+  return {
+    "@type": "FAQPage",
+    "@id": `${pageUrl(site, "services.html")}#faq`,
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: plain(item.a) },
+    })),
+  };
+}
+
+/** A <link rel="preload"> for the heading font, so headings show in the right font straight away.
+ *  `files` are the names Vite gave the built files; nothing is added if the font isn't among them. */
+export function fontPreload(files: string[]): string {
+  const font = files.find((f) => /(^|\/)bricolage-grotesque[-.][\w-]*\.woff2$/.test(f));
+  return font ? `<link rel="preload" href="./${attr(font)}" as="font" type="font/woff2" crossorigin />` : "";
 }
 
 const areaServed = {
@@ -65,7 +85,7 @@ function person(site: Site, profile: Profile) {
 
 /** Structured data (schema.org) that tells search engines who runs the site and what it offers.
  *  Only facts already on the site: no address, phone, reviews or ratings. */
-export function structuredData(site: Site, file: string, profile: Profile, pricing: Pricing): string {
+export function structuredData(site: Site, file: string, profile: Profile, pricing: Pricing, faq: FaqItem[] = []): string {
   if (file === "index.html") {
     return jsonScript({
       "@context": "https://schema.org",
@@ -99,8 +119,7 @@ export function structuredData(site: Site, file: string, profile: Profile, prici
         },
       ];
     });
-    return jsonScript({
-      "@context": "https://schema.org",
+    const service = {
       "@type": "Service",
       name: "Small business websites in Adelaide",
       serviceType: "Website design and development",
@@ -108,6 +127,10 @@ export function structuredData(site: Site, file: string, profile: Profile, prici
       provider: person(site, profile),
       areaServed,
       ...(offers.length ? { hasOfferCatalog: { "@type": "OfferCatalog", name: "Website packages", itemListElement: offers } } : {}),
+    };
+    return jsonScript({
+      "@context": "https://schema.org",
+      "@graph": faq.length ? [service, faqPage(site, faq)] : [service],
     });
   }
   return "";

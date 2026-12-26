@@ -34,7 +34,9 @@ After editing `content/`, rebuild the front end.
 | POST | `/api/demo/rooms/:room/actions` | One action. `409` with a plain message if it isn't allowed. |
 | GET | `/api/demo/rooms/:room/live` | Server-sent events: every change, straight away. |
 | POST | `/api/contact` | `{ name, email, topic, message }` → `201 { ok, id }`. 5 per 10 min per IP. |
-| GET | `/api/admin/messages` | Read-only inbox. Bearer token. Exists only when `ADMIN_TOKEN` is set. |
+| GET | `/api/admin/messages` | Enquiries inbox: `{ total, open, items }`. Bearer token. Exists only when `ADMIN_TOKEN` is set. |
+| PUT | `/api/admin/messages/:id/done` | `{ done: boolean }` marks a message replied or not. Bearer token. |
+| GET | `/api/admin/visits?days=30` | Daily page-view totals (1–365 days) and the top pages. Bearer token. |
 
 Errors are JSON: `{ "error": "validation_error", "message": "...", "fields": { "email": "..." } }`.
 
@@ -48,6 +50,12 @@ Errors are JSON: `{ "error": "validation_error", "message": "...", "fields": { "
 4. **Content in JSON, validated at startup.** Editing the site means editing a JSON file; a typo fails the boot
    loudly instead of breaking a page silently.
 5. **Same origin for page and API.** No CORS, and the CSP can stay `default-src 'self'` with no inline scripts or styles.
+6. **Visit counts without tracking.** The server adds one to a `(day, page)` total for each real page view
+   (GET, 200, not a robot or a prefetch). No IP, cookie or visitor id is kept, so there is nothing personal to protect.
+7. **Spam checks that cost nothing.** A hidden field, a minimum fill time and a link limit. A bot that trips one gets a
+   normal-looking `201` and nothing is saved, so it learns nothing.
+8. **Prices filled at build time.** Pages carry markers like `<!--price:bookings-->`; the build fills them from
+   `content/pricing.json` and fails on an unknown package, so a page can't drift from the price list.
 6. **Tunnel instead of port forwarding.** The home network is never opened; HTTPS comes free with the tunnel.
 7. **Honest content only.** No invented testimonials, awards or metrics. Every project is real.
 

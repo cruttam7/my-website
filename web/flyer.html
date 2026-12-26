@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Printable flyer · Uttam Dhakal</title>
+    <meta name="description" content="A one-page flyer to print and leave with local businesses: starting prices, how Uttam works and a code to scan for the website." />
+    <meta property="og:title" content="Printable flyer · Uttam Dhakal" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script type="module" src="./src/flyer.ts"></script>
+  </head>
+  <body data-no-quickbar class="flyer-page">
+    <main id="main" class="flyer">
+      <div class="flyer-tools">
+        <p>A flyer to print on A4 and leave with shops you visit. The prices come from your price list, and the code opens your website.</p>
+        <button type="button" class="btn" id="flyer-print">Print this flyer</button>
+        <a href="inbox.html">Back to the inbox</a>
+      </div>
+
+      <article class="flyer-sheet">
+        <p class="flyer-kicker">For small businesses in Adelaide</p>
+        <h1>A simple website that brings customers to you</h1>
+        <p class="flyer-lede">I'm Uttam, a web developer in Adelaide. I build websites, online bookings and order forms for small businesses, and you get the price before any work starts.</p>
+
+        <ul class="flyer-prices">
+          <li><strong><!--package:starter--></strong><span><!--price:starter--></span></li>
+          <li><strong><!--package:business--></strong><span><!--price:business--></span></li>
+          <li><strong><!--package:bookings--></strong><span><!--price:bookings--></span></li>
+        </ul>
+
+        <ul class="flyer-points">
+          <li><strong>Local.</strong> Based in Adelaide, South Australia.</li>
+          <li><strong>One person.</strong> You deal with me, not an agency.</li>
+          <li><strong>Price first.</strong> Agreed in writing before any work starts.</li>
+          <li><strong>Try it first.</strong> Working demos for cafés, salons, barbers, restaurants and trades.</li>
+        </ul>
+
+        <div class="flyer-qr">
+          <svg id="flyer-qr" viewBox="0 0 10 10" role="img" aria-label="Code that opens Uttam's website"></svg>
+          <div>
+            <p class="flyer-scan">Scan with your phone camera to see the demos and book a free chat.</p>
+            <p class="flyer-url" id="flyer-url"></p>
+          </div>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

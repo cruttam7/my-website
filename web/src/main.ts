@@ -3,6 +3,7 @@ import { api, fallback } from "./api";
 import { initBooking } from "./booking";
 import { initContact } from "./contact";
 import { initHelper } from "./helper";
+import { initQuickBar } from "./quickbar";
 import { renderProfile, renderProjects } from "./render";
 import { drawArt, initPreview } from "./preview";
 import { $, formatUptime } from "./util";
@@ -40,6 +41,7 @@ function boot() {
   initContact();
   initBooking();
   initHelper();
+  initQuickBar();
   void showServer();
 }
 

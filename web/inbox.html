@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Private inbox · Uttam Dhakal</title>
+    <meta name="description" content="Uttam's private page for reading website enquiries and visit counts on his own server. It needs his secret key and isn't for visitors." />
+    <meta property="og:title" content="Private inbox · Uttam Dhakal" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script type="module" src="./src/inbox.ts"></script>
+  </head>
+  <body data-no-quickbar>
+    <main id="main" class="inbox-page">
+      <section class="page-head">
+        <div class="wrap">
+          <h1>Your inbox</h1>
+          <p class="lede">Enquiries from your website and how many people visited. Only you can open this, with your secret key.</p>
+        </div>
+      </section>
+
+      <section class="section inbox-section">
+        <div class="wrap">
+          <form class="card contact-form inbox-key" id="inbox-key">
+            <div class="field">
+              <label for="ik-key">Secret key</label>
+              <input id="ik-key" name="key" type="password" autocomplete="current-password" required minlength="24" />
+              <p class="opt">This is the ADMIN_TOKEN in the .env file on your laptop. It stays in this browser tab only.</p>
+            </div>
+            <button class="btn" type="submit">Open my inbox</button>
+            <p class="form-status" id="inbox-status" role="status"></p>
+          </form>
+
+          <div id="inbox" hidden>
+            <div class="inbox-tools">
+              <p class="inbox-summary" id="inbox-summary" role="status"></p>
+              <button type="button" class="btn" id="inbox-refresh">Refresh</button>
+              <button type="button" class="btn" id="inbox-lock">Lock</button>
+            </div>
+
+            <h2 class="h3">Visits in the last 30 days</h2>
+            <div class="visits" id="visits"></div>
+
+            <h2 class="h3">Messages</h2>
+            <div class="inbox-filters">
+              <label class="vh" for="inbox-search">Search messages</label>
+              <input id="inbox-search" type="search" placeholder="Search names, emails or words" />
+              <label class="inbox-check"><input type="checkbox" id="inbox-open-only" checked /> Only ones I haven't replied to</label>
+            </div>
+            <ol class="messages" id="messages"></ol>
+          </div>
+
+          <p class="more"><a href="flyer.html">Print a flyer</a> · <a href="./">Back to the website</a></p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

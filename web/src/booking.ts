@@ -1,12 +1,13 @@
 import pricingData from "../../content/pricing.json";
 import { ApiError, api } from "./api";
+import { countLinks, formTimer, LINKS_MESSAGE, MAX_LINKS } from "./spam";
 import type { Pricing } from "./types";
 import { $, $$, html, raw } from "./util";
 
 export const pricing = pricingData as Pricing;
 
-type Field = "name" | "email" | "way" | "times" | "phone";
-const FIELDS: Field[] = ["name", "email", "way", "times", "phone"];
+type Field = "name" | "email" | "way" | "times" | "phone" | "notes";
+const FIELDS: Field[] = ["name", "email", "way", "times", "phone", "notes"];
 
 export function validateBooking(data: Record<string, string>): Partial<Record<Field, string>> {
   const errors: Partial<Record<Field, string>> = {};
@@ -17,6 +18,7 @@ export function validateBooking(data: Record<string, string>): Partial<Record<Fi
   const phone = (data.phone ?? "").trim();
   if (data.way === "phone" && !phone) errors.phone = "Please add a phone number so I can call you.";
   else if (phone && !/^\+?[0-9 ()-]{8,20}$/.test(phone)) errors.phone = "Please enter a valid phone number.";
+  if (countLinks(data.notes ?? "") > MAX_LINKS) errors.notes = LINKS_MESSAGE;
   return errors;
 }
 
@@ -72,6 +74,7 @@ export function initBooking(): void {
 
   const status = $("#bk-status")!;
   const submit = $<HTMLButtonElement>("#bk-submit")!;
+  const elapsed = formTimer();
   const showErrors = (errors: Partial<Record<string, string>>) => {
     for (const f of FIELDS) {
       const err = $(`#bk-${f}-err`);
@@ -101,7 +104,7 @@ export function initBooking(): void {
     status.dataset.state = "";
     status.textContent = "";
     try {
-      await api.book(data);
+      await api.book({ ...data, elapsed: elapsed() });
       form.reset();
       syncPhone();
       status.dataset.state = "ok";

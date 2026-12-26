@@ -9,6 +9,18 @@ export interface ContactMessage {
   topic: string;
   message: string;
   createdAt: string;
+  /** When Uttam marked it as replied in the inbox, or null. */
+  doneAt?: string | null;
+}
+
+export interface DayCount {
+  day: string;
+  views: number;
+}
+
+export interface PageCount {
+  page: string;
+  views: number;
 }
 
 export interface NewContactMessage {
@@ -37,6 +49,14 @@ const MIGRATIONS: string[] = [
    );
    CREATE INDEX IF NOT EXISTS idx_demo_rooms_updated ON demo_rooms(updated_at);`,
   `ALTER TABLE messages ADD COLUMN emailed_at TEXT;`,
+  // Visit counts: one row per page per day. No cookies, no IP addresses, nothing about the visitor.
+  `CREATE TABLE IF NOT EXISTS page_views (
+     day TEXT NOT NULL,
+     page TEXT NOT NULL,
+     views INTEGER NOT NULL DEFAULT 0,
+     PRIMARY KEY (day, page)
+   );`,
+  `ALTER TABLE messages ADD COLUMN done_at TEXT;`,
 ];
 
 export class Store {
@@ -75,10 +95,45 @@ export class Store {
   listMessages(limit = 50): ContactMessage[] {
     return this.db
       .prepare(
-        `SELECT id, name, email, topic, message, created_at AS createdAt
+        `SELECT id, name, email, topic, message, created_at AS createdAt, done_at AS doneAt
          FROM messages ORDER BY id DESC LIMIT ?`,
       )
       .all(limit) as unknown as ContactMessage[];
+  }
+
+  /** Marks a message as replied (or not). False when there's no such message. */
+  setDone(id: number, done: boolean): boolean {
+    const result = this.db
+      .prepare("UPDATE messages SET done_at = ? WHERE id = ?")
+      .run(done ? new Date().toISOString() : null, id);
+    return Number(result.changes) > 0;
+  }
+
+  countOpen(): number {
+    return (this.db.prepare("SELECT COUNT(*) AS n FROM messages WHERE done_at IS NULL").get() as { n: number }).n;
+  }
+
+  addView(day: string, page: string): void {
+    this.db
+      .prepare(
+        `INSERT INTO page_views (day, page, views) VALUES (?, ?, 1)
+         ON CONFLICT(day, page) DO UPDATE SET views = views + 1`,
+      )
+      .run(day, page);
+  }
+
+  /** Visits per day from `since` (YYYY-MM-DD) on, oldest first. */
+  viewsByDay(since: string): DayCount[] {
+    return this.db
+      .prepare("SELECT day, SUM(views) AS views FROM page_views WHERE day >= ? GROUP BY day ORDER BY day")
+      .all(since) as unknown as DayCount[];
+  }
+
+  /** Visits per page from `since` on, most visited first. */
+  viewsByPage(since: string, limit = 20): PageCount[] {
+    return this.db
+      .prepare("SELECT page, SUM(views) AS views FROM page_views WHERE day >= ? GROUP BY page ORDER BY views DESC, page LIMIT ?")
+      .all(since, limit) as unknown as PageCount[];
   }
 
   /** The oldest message that hasn't been emailed, ignoring anything from before `since`. */

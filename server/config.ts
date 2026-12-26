@@ -22,6 +22,8 @@ export interface Config {
   serverLabel: string;
   trustProxy: boolean;
   logLevel: string;
+  /** Days in the private visit counter follow this time zone. */
+  timeZone: string;
 }
 
 function intEnv(value: string | undefined, fallback: number): number {
@@ -44,5 +46,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     serverLabel: env.SERVER_LABEL ?? "home-server",
     trustProxy: env.TRUST_PROXY === "true",
     logLevel: env.LOG_LEVEL ?? "info",
+    timeZone: env.SITE_TIME_ZONE || "Australia/Adelaide",
   };
 }

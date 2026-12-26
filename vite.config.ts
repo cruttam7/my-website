@@ -2,13 +2,15 @@ import { defineConfig, type Plugin } from "vite";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { faqHtml, type FaqItem } from "./web/src/faq";
-import { headTags, robotsTxt, sitemapXml, structuredData, type Pricing, type Profile, type Site } from "./web/src/seo";
+import { fillPrices, type PricedPackage } from "./web/src/prices";
+import { fontPreload, headTags, robotsTxt, sitemapXml, structuredData, type Pricing, type Profile, type Site } from "./web/src/seo";
 
 const web = (file: string) => resolve(import.meta.dirname, "web", file);
 const content = <T>(file: string) => JSON.parse(readFileSync(resolve(import.meta.dirname, "content", file), "utf8")) as T;
 
 /** Puts the shared header and footer into every page, marks the current page in the menu,
- *  and builds the common questions from content/faq.json (the site helper answers from the same file). */
+ *  builds the common questions from content/faq.json (the site helper answers from the same file)
+ *  and fills in prices from content/pricing.json. */
 function partials(): Plugin {
   return {
     name: "partials",
@@ -21,10 +23,26 @@ function partials(): Plugin {
           `<li><a href="${href}">`,
           `<li><a href="${href}" aria-current="page">`,
         );
-        return html
+        const filled = html
           .replace("    <!--header-->", header)
           .replace("    <!--footer-->", readFileSync(web("partials/footer.html"), "utf8"))
-          .replace("<!--faq-->", () => faqHtml(JSON.parse(readFileSync(resolve(import.meta.dirname, "content", "faq.json"), "utf8")) as FaqItem[]));
+          .replace("<!--faq-->", () => faqHtml(content<FaqItem[]>("faq.json")));
+        // Prices like "from $690" come from content/pricing.json, so pages never show an old price.
+        return fillPrices(filled, content<{ packages: PricedPackage[] }>("pricing.json").packages);
+      },
+    },
+  };
+}
+
+/** Preloads the heading font in the built pages. Vite only knows the font's final name once the build is done. */
+function preloadFont(): Plugin {
+  return {
+    name: "preload-font",
+    transformIndexHtml: {
+      order: "post",
+      handler(html, ctx) {
+        const tag = ctx.bundle ? fontPreload(Object.keys(ctx.bundle)) : "";
+        return tag ? html.replace("</title>", `</title>\n    ${tag}`) : html;
       },
     },
   };
@@ -41,7 +59,10 @@ function seo(pages: string[]): Plugin {
     name: "seo",
     transformIndexHtml(html, ctx) {
       const file = ctx.path.split("/").pop() || "index.html";
-      const extra = [headTags(site, file), structuredData(site, file, content<Profile>("profile.json"), content<Pricing>("pricing.json"))]
+      const extra = [
+        headTags(site, file),
+        structuredData(site, file, content<Profile>("profile.json"), content<Pricing>("pricing.json"), content<FaqItem[]>("faq.json")),
+      ]
         .filter(Boolean)
         .join("\n    ");
       return html.replace("  </head>", `    ${extra}\n  </head>`);
@@ -75,11 +96,13 @@ const input = {
   contact: web("contact.html"),
   privacy: web("privacy.html"),
   notFound: web("404.html"),
+  inbox: web("inbox.html"),
+  flyer: web("flyer.html"),
 };
 
 export default defineConfig({
   root: "web",
-  plugins: [partials(), seo(Object.values(input).map((path) => path.split(/[\\/]/).pop()!))],
+  plugins: [partials(), preloadFont(), seo(Object.values(input).map((path) => path.split(/[\\/]/).pop()!))],
   // Relative base so the same build works at "/" (home server) and "/my-website/" (GitHub Pages).
   base: "./",
   publicDir: "public",

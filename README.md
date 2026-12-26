@@ -12,6 +12,12 @@ home server and to double as a working example of the systems I build for client
 - "Ask a question" site helper on every page: answers from the site's own words and suggests a package, all inside the visitor's browser, with no AI service, no cost and nothing sent anywhere (`web/src/helper-brain.ts`)
 - Contact form backed by a validated, rate-limited JSON API that stores messages in SQLite
 - Works on phones, keyboard friendly, no tracking scripts, with a plain-English privacy page
+- Quick-contact bar on phones ("Book a free chat", "Send a message"), a "How it works" section and a starting price on the home page, and a "How this could work for your business" section on every demo
+- Prices are written into pages at build time from `content/pricing.json` (`<!--from-price-->`, `<!--price:id-->`, `<!--package:id-->`), so no page can quote an old price
+- Spam filter on both forms: hidden field, a too-fast check and a limit on links
+- Private enquiries page (`/inbox.html`, needs `ADMIN_TOKEN`): every message and booking, reply by email, mark replied, and a simple visit count (daily page totals; no cookies, no IP addresses, robots skipped)
+- Printable A4 flyer with prices and a QR code (`/flyer.html`)
+- Pages and code are pre-compressed (Brotli and gzip) at build time, and the main font is preloaded
 
 **Stack:** TypeScript · Vite · Fastify · SQLite (`node:sqlite`) · zod · Vitest · GitHub Actions
 
@@ -37,7 +43,7 @@ npm start           # serves site + API on http://127.0.0.1:8787
 | Script | What it does |
 | --- | --- |
 | `dev:web` / `dev:api` | Dev servers with hot reload |
-| `build` | Builds the front end to `dist/web` and the server to `dist/server` |
+| `build` | Builds the front end to `dist/web` (and pre-compresses it) and the server to `dist/server` |
 | `start` | Runs the built server (reads `.env` if present) |
 | `test` | Vitest: API, database and front-end unit tests |
 | `typecheck` | Strict TypeScript for both front end and server |
@@ -47,7 +53,7 @@ npm start           # serves site + API on http://127.0.0.1:8787
 ## Configuration
 
 Copy `.env.example` to `.env`. Key settings: `PORT`, `HOST` (keep `127.0.0.1`), `DB_PATH`, `TRUST_PROXY`,
-`ADMIN_TOKEN` (enables the read-only inbox), `NOTIFY_WEBHOOK_URL` (optional new-message alert).
+`ADMIN_TOKEN` (enables the private enquiries page), `SITE_TIME_ZONE` (the day used for visit counts, default `Australia/Adelaide`), `NOTIFY_WEBHOOK_URL` (optional new-message alert).
 
 ## Editing the content
 
