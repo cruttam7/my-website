@@ -55,6 +55,7 @@ All words on the site live in `content/`:
 - `profile.json`: intro, stack, services, work history, training projects, education, links
 - `projects.json`: project case studies
 - `posts.json`: build-log notes
+- `pricing.json`: website packages and starting prices on the services page (the booking form and its emails use the same names)
 
 The server validates these files at startup, so a mistake shows up immediately.
 

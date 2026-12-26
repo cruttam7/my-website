@@ -8,6 +8,7 @@ const TOPIC_NAMES: Record<string, string> = {
   automation: "a form or tool",
   job: "a job",
   other: "something else",
+  chat: "a free chat",
 };
 const WEEK = 7 * 24 * 60 * 60 * 1000;
 

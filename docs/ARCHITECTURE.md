@@ -11,7 +11,7 @@ server/         Fastify API + static file server
   routes/       health, content (projects/posts/profile), contact, admin
   db.ts         SQLite store with versioned migrations (node:sqlite)
   content.ts    loads and validates content/*.json with zod at startup
-content/        projects.json, posts.json, profile.json: the site's words live here
+content/        projects.json, posts.json, profile.json, pricing.json: the site's words live here
 deploy/windows  scripts to run the site as a boot-time service on the home server
 docs/           this file and HOSTING.md
 ```

@@ -53,3 +53,9 @@ export interface Health {
   time: string;
   checks: { database: string };
 }
+
+export interface Pricing {
+  note: string;
+  packages: { id: string; name: string; price: string; for: string; featured?: boolean; includes: string[] }[];
+  extras: { name: string; price: string; body: string }[];
+}

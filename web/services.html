@@ -34,11 +34,19 @@
         </div>
       </section>
 
-      <section class="section tint">
+      <section class="section tint" id="prices">
+        <div class="wrap">
+          <h2>Prices</h2>
+          <p class="lede">Clear starting prices, so you know roughly what to expect before we talk.</p>
+          <div id="pricing-list"></div>
+        </div>
+      </section>
+
+      <section class="section">
         <div class="wrap">
           <h2>How it works</h2>
           <ol class="steps">
-            <li><span class="step-num" aria-hidden="true">1</span><h3>We talk</h3><p>A short chat about your business and what is slowing you down.</p></li>
+            <li><span class="step-num" aria-hidden="true">1</span><h3>We talk</h3><p>A short, free chat about your business and what is slowing you down. <a href="#book">Book one below.</a></p></li>
             <li><span class="step-num" aria-hidden="true">2</span><h3>I show you a plan</h3><p>A simple plan and a draft you can click through, before any big work starts.</p></li>
             <li><span class="step-num" aria-hidden="true">3</span><h3>I build it</h3><p>I build it and test it on phones and computers.</p></li>
             <li><span class="step-num" aria-hidden="true">4</span><h3>It goes live</h3><p>Your site or tool goes live, and I help with small changes as you grow.</p></li>
@@ -50,7 +58,8 @@
         <div class="wrap split">
           <h2>Common questions</h2>
           <div>
-          <details class="q"><summary>How much does it cost?</summary><p>It depends on the size of the job. Send me a message about what you need and I'll tell you the price before any work starts.</p></details>
+          <details class="q"><summary>How much does it cost?</summary><p>See the <a href="#prices">prices</a> above. They're starting prices, and I'll confirm your exact price in writing before any work starts.</p></details>
+          <details class="q"><summary>What happens on the free chat?</summary><p>We talk by phone or video about your business and what you want the site to do. It costs nothing, and you don't have to go ahead afterwards.</p></details>
           <details class="q"><summary>What do you need from me?</summary><p>Your business details, any photos or logo you have, and an idea of what you want customers to do on the site.</p></details>
           <details class="q"><summary>Will it work on phones?</summary><p>Yes. I build and test for phones as well as computers.</p></details>
           <details class="q"><summary>I'm not good with computers. Is that OK?</summary><p>Yes. I explain things in plain English and keep the tools simple to use.</p></details>
@@ -64,11 +73,64 @@
         </div>
       </section>
 
-      <section class="cta-band">
-        <div class="wrap">
-          <h2>Not sure what you need?</h2>
-          <p>Send me a message and we can work it out together.</p>
-          <a class="btn pop" href="contact.html">Get in touch</a>
+      <section class="section tint" id="book">
+        <div class="wrap contact">
+          <div class="contact-intro">
+            <h2>Book a free chat</h2>
+            <ol class="next">
+              <li>Tell me when suits you and how you'd like to talk.</li>
+              <li>I email you, usually the same day, to set a time.</li>
+              <li>We talk about your business. There's no cost and no pressure to go ahead.</li>
+            </ol>
+            <p class="contact-alt">Rather write it down? Use the <a href="contact.html">contact page</a> instead.</p>
+          </div>
+          <form class="card contact-form book-form" id="book-form" novalidate>
+            <div class="field">
+              <label for="bk-name">Your name</label>
+              <input id="bk-name" name="name" autocomplete="name" required minlength="2" maxlength="80" />
+              <p class="err" id="bk-name-err"></p>
+            </div>
+            <div class="field">
+              <label for="bk-email">Your email</label>
+              <input id="bk-email" name="email" type="email" autocomplete="email" required maxlength="120" />
+              <p class="err" id="bk-email-err"></p>
+            </div>
+            <div class="field">
+              <label for="bk-business">Business name <span class="opt">(optional)</span></label>
+              <input id="bk-business" name="business" autocomplete="organization" maxlength="100" />
+            </div>
+            <div class="field">
+              <label for="bk-package">Which package interests you?</label>
+              <select id="bk-package" name="package"><option value="unsure">Not sure yet</option></select>
+            </div>
+            <fieldset class="field choice">
+              <legend>How would you like to talk?</legend>
+              <label><input type="radio" name="way" value="phone" checked /> Phone call</label>
+              <label><input type="radio" name="way" value="video" /> Video call</label>
+              <p class="err" id="bk-way-err"></p>
+            </fieldset>
+            <div class="field">
+              <label for="bk-times">Days and times that suit you</label>
+              <input id="bk-times" name="times" required maxlength="200" placeholder="For example: weekday mornings, or Saturday" />
+              <p class="err" id="bk-times-err"></p>
+            </div>
+            <div class="field">
+              <label for="bk-phone">Phone number <span class="opt" id="bk-phone-hint">Needed so I can call you.</span></label>
+              <input id="bk-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" />
+              <p class="err" id="bk-phone-err"></p>
+            </div>
+            <div class="field">
+              <label for="bk-notes">Anything I should know? <span class="opt">(optional)</span></label>
+              <textarea id="bk-notes" name="notes" rows="3" maxlength="1000"></textarea>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="bk-website">Leave this empty</label>
+              <input id="bk-website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <button class="btn primary" type="submit" id="bk-submit">Book my free chat</button>
+            <p class="form-status" id="bk-status" role="status"></p>
+            <p class="form-note">Your request comes straight to my email. Only I read it, and it's never shared or used for marketing. <a href="privacy.html">How I handle your details</a></p>
+          </form>
         </div>
       </section>
     </main>
