@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { headTags, isHidden, pageUrl, robotsTxt, sitemapXml, startingPrice, structuredData, type Site } from "./seo";
+import { fontPreload, headTags, isHidden, pageUrl, robotsTxt, sitemapXml, startingPrice, structuredData, type Site } from "./seo";
 
 const root = resolve(import.meta.dirname, "..", "..");
 const web = resolve(root, "web");
@@ -19,7 +19,9 @@ describe("search tags", () => {
     expect(pageUrl({ ...site, url: "https://example.com.au/" }, "about.html")).toBe("https://example.com.au/about.html");
   });
 
-  it("asks search engines not to list demos or the 404 page", () => {
+  it("asks search engines not to list demos, the 404 page, the inbox or the flyer", () => {
+    expect(isHidden("inbox.html")).toBe(true);
+    expect(isHidden("flyer.html")).toBe(true);
     expect(headTags(site, "demo-cafe.html")).toContain('<meta name="robots" content="noindex, follow" />');
     expect(headTags(site, "demo-cafe.html")).toContain('rel="canonical" href="https://example.com.au/demo-cafe.html"');
     expect(headTags(site, "404.html")).toBe('<meta name="robots" content="noindex, follow" />');
@@ -61,11 +63,30 @@ describe("structured data", () => {
     expect(script).not.toMatch(/"(address|telephone|aggregateRating|review|award)"/);
   });
 
+  const node = (script: string, type: string) =>
+    (ldJson(script)["@graph"] as Record<string, unknown>[]).find((n) => n["@type"] === type) as Record<string, any>;
+
   it("lists each package's starting price on the services page", () => {
-    const data = ldJson(structuredData(site, "services.html", profile, pricing));
+    const data = node(structuredData(site, "services.html", profile, pricing), "Service");
     const offers = data.hasOfferCatalog.itemListElement as { name: string; priceSpecification: { minPrice: number } }[];
     expect(offers.map((o) => o.name)).toEqual(pricing.packages.map((p: { name: string }) => p.name));
     expect(offers.map((o) => o.priceSpecification.minPrice)).toEqual([690, 1490, 2490]);
+  });
+
+  it("lists the common questions and plain-text answers on the services page", () => {
+    const faq = json("faq.json") as { q: string; a: string }[];
+    const page = node(structuredData(site, "services.html", profile, pricing, faq), "FAQPage");
+    const questions = page.mainEntity as { name: string; acceptedAnswer: { text: string } }[];
+    expect(questions.map((q) => q.name)).toEqual(faq.map((f) => f.q));
+    for (const q of questions) expect(q.acceptedAnswer.text).not.toMatch(/\]\(|<a /);
+    expect(node(structuredData(site, "services.html", profile, pricing), "FAQPage")).toBeUndefined();
+  });
+
+  it("preloads the heading font only when the build has it", () => {
+    expect(fontPreload(["assets/main-abc.js", "assets/bricolage-grotesque-Dk3f_9.woff2"])).toBe(
+      '<link rel="preload" href="./assets/bricolage-grotesque-Dk3f_9.woff2" as="font" type="font/woff2" crossorigin />',
+    );
+    expect(fontPreload(["assets/nunito-x1.woff2"])).toBe("");
   });
 
   it("can't be broken out of by text in the content", () => {

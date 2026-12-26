@@ -1,5 +1,6 @@
 import { ApiError, api } from "./api";
 import { savedIdea } from "./preview";
+import { countLinks, formTimer, LINKS_MESSAGE, MAX_LINKS } from "./spam";
 import { $ } from "./util";
 
 type Field = "name" | "email" | "message";
@@ -9,6 +10,7 @@ export function validate(data: Record<string, string>): Partial<Record<Field, st
   if ((data.name ?? "").trim().length < 2) errors.name = "Please enter your name.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email ?? "")) errors.email = "Please enter a valid email.";
   if ((data.message ?? "").trim().length < 10) errors.message = "A little more detail, please (10+ characters).";
+  else if (countLinks(data.message ?? "") > MAX_LINKS) errors.message = LINKS_MESSAGE;
   return errors;
 }
 
@@ -17,6 +19,7 @@ export function initContact(): void {
   if (!form) return;
   const status = $("#cf-status")!;
   const submit = $<HTMLButtonElement>("#cf-submit")!;
+  const elapsed = formTimer();
 
   const message = $<HTMLTextAreaElement>("#cf-message");
   if (message && !message.value) message.value = savedIdea();
@@ -47,7 +50,7 @@ export function initContact(): void {
     status.dataset.state = "";
     status.textContent = "";
     try {
-      await api.contact(data);
+      await api.contact({ ...data, elapsed: elapsed() });
       form.reset();
       status.dataset.state = "ok";
       status.textContent = "Thanks! Your message has been sent. I'll reply by email.";

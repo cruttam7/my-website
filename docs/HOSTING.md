@@ -59,7 +59,8 @@ costs nothing, and **no router ports are opened**.
 | Restart the site | Double-click `Restart website.bat`, or change `data\restart.txt` |
 | Email me contact messages | Create a Google app password (myaccount.google.com/apppasswords), then put `{"to": "you@gmail.com", "gmail": {"user": "you@gmail.com", "appPassword": "the 16 letters"}}` in `data\email.json`. No restart needed. The file is git-ignored. |
 | See logs | `logs\server.log` |
-| Read contact messages | `curl -H "Authorization: Bearer <ADMIN_TOKEN>" http://127.0.0.1:8787/api/admin/messages` |
+| Read enquiries | Open `/inbox.html` on the site and enter your `ADMIN_TOKEN`. It shows messages, bookings and visit counts. Needs `ADMIN_TOKEN` set in `.env` and a restart. |
+| Print flyers | Open `/flyer.html` and press "Print flyer" (A4). The QR code opens the site's main address. |
 | Manual backup | `npm run backup` (writes `data\backups\site-YYYY-MM-DD.db`, keeps 14) |
 | Stop the public address | `tailscale funnel --https=443 off` |
 
@@ -77,7 +78,7 @@ When the site moves to its own domain:
 
 - The app binds to `127.0.0.1`, so only the tunnel can reach it; it is not visible on the home Wi-Fi or the internet directly.
 - Strict security headers (CSP, HSTS, frame blocking) are sent on every response.
-- The contact API validates input, limits each visitor to 5 messages per 10 minutes, caps request size at 16 KB, and uses a honeypot for bots.
+- The contact API validates input, limits each visitor to 5 messages per 10 minutes, caps request size at 16 KB, uses a hidden field, a minimum fill time and a link limit for bots.
 - Visitor IPs are never stored; only a salted hash, which changes on every restart.
 - The admin inbox does not exist unless `ADMIN_TOKEN` (24+ characters) is set, and the token is compared in constant time.
 - No email address, phone number or street address is published anywhere on the site. A test enforces this for the profile API.

@@ -13,6 +13,7 @@ import { contentRoutes } from "./routes/content.js";
 import { contactRoutes } from "./routes/contact.js";
 import { demoRoutes } from "./routes/demo.js";
 import { adminRoutes } from "./routes/admin.js";
+import { countedPage, dayIn, isPrefetch, isRobot } from "./visits.js";
 
 declare module "fastify" {
   interface FastifyInstance {
@@ -94,8 +95,22 @@ export async function buildApp({ config, store, logger = true }: BuildOptions): 
 
   // Serve the built front end when it exists (production). In dev, Vite serves it.
   if (fs.existsSync(config.webDir)) {
+    // The private visit counter (see visits.ts): one tally per page per day, nothing about the visitor.
+    app.addHook("onResponse", async (req, reply) => {
+      if (req.method !== "GET" || reply.statusCode !== 200) return;
+      const page = countedPage(req.url);
+      if (!page || isRobot(req.headers["user-agent"]) || isPrefetch(req.headers)) return;
+      try {
+        app.store.addView(dayIn(new Date(), config.timeZone), page);
+      } catch (err) {
+        req.log.warn({ err }, "could not count visit");
+      }
+    });
+
     await app.register(fastifyStatic, {
       root: config.webDir,
+      // Serves the .br or .gz copy made at build time (scripts/compress.mjs) when the browser accepts it.
+      preCompressed: true,
       setHeaders(res, filePath) {
         // Vite fingerprints assets, so they can be cached for a year.
         if (filePath.includes(`${path.sep}assets${path.sep}`)) {

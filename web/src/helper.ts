@@ -21,8 +21,8 @@ async function loadBrain() {
 }
 
 export function initHelper(): void {
-  // Demo pages have their own controls along the bottom; the 404 page doesn't load this file.
-  if ($("#demo") || $("#helper")) return;
+  // Demo pages have their own controls along the bottom, and the inbox and flyer are only for Uttam.
+  if ($("#demo") || $("#helper") || document.body.hasAttribute("data-no-quickbar")) return;
 
   let brain: ReturnType<typeof loadBrain> | undefined;
   let state: State = {};

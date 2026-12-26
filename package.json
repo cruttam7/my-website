@@ -12,7 +12,7 @@
     "dev:web": "vite",
     "dev:api": "tsx watch --disable-warning=ExperimentalWarning --env-file-if-exists=.env server/index.ts",
     "build": "npm run build:web && npm run build:server",
-    "build:web": "vite build",
+    "build:web": "vite build && node scripts/compress.mjs",
     "build:server": "tsc -p tsconfig.server.json",
     "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env dist/server/index.js",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit",

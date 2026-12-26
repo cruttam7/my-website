@@ -9,6 +9,24 @@ export const TOPICS = ["website", "automation", "job", "other"] as const;
 
 export const CHAT_WAYS = { phone: "Phone call", video: "Video call" } as const;
 
+/** Spam checks on top of the honeypot and rate limit. People rarely paste more than a few links,
+ *  and nobody fills in a form within two seconds of the page opening. Bots do both. */
+export const MAX_LINKS = 3;
+export const MIN_FILL_MS = 2000;
+export const LINKS_MESSAGE = `Please include no more than ${MAX_LINKS} links.`;
+
+export const countLinks = (text: string) => (text.match(/\b(?:https?:\/\/|www\.)\S+/gi) ?? []).length;
+
+/** True when the form says it was sent faster than a person could fill it in. Missing or odd values pass. */
+export function tooFast(elapsed: string | undefined): boolean {
+  if (elapsed === undefined || elapsed.trim() === "") return false;
+  const ms = Number(elapsed);
+  return Number.isFinite(ms) && ms >= 0 && ms < MIN_FILL_MS;
+}
+
+/** How long the visitor had the form open, in milliseconds, as the page reports it. */
+const elapsedField = z.union([z.string().max(15), z.number().transform(String)]).optional();
+
 /** Booking a free chat. The server turns it into an ordinary message, so it is saved and emailed like one. */
 export const BookingSchema = z
   .object({
@@ -25,9 +43,16 @@ export const BookingSchema = z
       .regex(/^$|^\+?[0-9 ()-]{8,20}$/, "Please enter a valid phone number.")
       .optional()
       .default(""),
-    notes: z.string().trim().max(1000).optional().default(""),
+    notes: z
+      .string()
+      .trim()
+      .max(1000)
+      .refine((t) => countLinks(t) <= MAX_LINKS, LINKS_MESSAGE)
+      .optional()
+      .default(""),
     /** Honeypot: hidden from people, often filled by bots. */
     website: z.string().max(200).optional(),
+    elapsed: elapsedField,
   })
   .refine((b) => b.way !== "phone" || b.phone !== "", {
     path: ["phone"],
@@ -71,9 +96,14 @@ function fieldErrors(reply: FastifyReply, issues: z.core.$ZodIssue[]) {
   });
 }
 
-const honeypot = (req: FastifyRequest, value: string | undefined) => {
-  if (value && value.trim() !== "") {
+/** Bot checks that fail quietly: the sender sees "sent", and nothing is saved or emailed. */
+const looksLikeBot = (req: FastifyRequest, data: { website?: string; elapsed?: string }) => {
+  if (data.website && data.website.trim() !== "") {
     req.log.info("honeypot triggered");
+    return true;
+  }
+  if (tooFast(data.elapsed)) {
+    req.log.info("form sent too fast");
     return true;
   }
   return false;
@@ -83,9 +113,15 @@ export const ContactSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(80),
   email: z.email("Please enter a valid email.").max(120),
   topic: z.enum(TOPICS).default("other"),
-  message: z.string().trim().min(10, "A little more detail, please (10+ characters).").max(2000),
+  message: z
+    .string()
+    .trim()
+    .min(10, "A little more detail, please (10+ characters).")
+    .max(2000)
+    .refine((t) => countLinks(t) <= MAX_LINKS, LINKS_MESSAGE),
   /** Honeypot: hidden from people, often filled by bots. */
   website: z.string().max(200).optional(),
+  elapsed: elapsedField,
 });
 
 export const contactRoutes: FastifyPluginAsync = async (app) => {
@@ -113,10 +149,10 @@ export const contactRoutes: FastifyPluginAsync = async (app) => {
     async (req, reply) => {
       const parsed = ContactSchema.safeParse(req.body);
       if (!parsed.success) return fieldErrors(reply, parsed.error.issues);
-      const { website, ...msg } = parsed.data;
+      const { website, elapsed, ...msg } = parsed.data;
 
-      // Bot filled the honeypot: pretend success, store nothing.
-      if (honeypot(req, website)) return reply.status(201).send({ ok: true });
+      // Looks like a bot: pretend success, store nothing.
+      if (looksLikeBot(req, { website, elapsed })) return reply.status(201).send({ ok: true });
 
       return save(req, reply, msg);
     },
@@ -125,7 +161,7 @@ export const contactRoutes: FastifyPluginAsync = async (app) => {
   app.post("/book", { config: { rateLimit: { max: 5, timeWindow: "10 minutes" } } }, async (req, reply) => {
     const parsed = BookingSchema.safeParse(req.body);
     if (!parsed.success) return fieldErrors(reply, parsed.error.issues);
-    if (honeypot(req, parsed.data.website)) return reply.status(201).send({ ok: true });
+    if (looksLikeBot(req, parsed.data)) return reply.status(201).send({ ok: true });
     const b = parsed.data;
     return save(req, reply, {
       name: b.name,

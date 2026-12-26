@@ -8,11 +8,31 @@
     <script src="theme.js"></script>
     <script type="module" src="./src/notfound.ts"></script>
   </head>
-  <body class="nf">
-    <main class="nf-main">
-      <h1>Sorry, this page doesn't exist.</h1>
-      <p class="section-sub">The link may be old or mistyped.</p>
-      <a class="btn primary" href="./">Go to the homepage</a>
+  <body>
+    <!--header-->
+
+    <main id="main">
+      <section class="page-head">
+        <div class="wrap">
+          <h1>Sorry, this page doesn't exist.</h1>
+          <p class="lede">The link may be old or mistyped. One of these is probably what you were after.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <ul class="nf-links">
+            <li><a href="./"><strong>Homepage</strong><span>Type your business name and see a first idea.</span></a></li>
+            <li><a href="demos.html"><strong>Demos</strong><span>Try six working samples, like café orders and salon bookings.</span></a></li>
+            <li><a href="services.html#prices"><strong>Prices</strong><span>Websites start from <!--from-price-->.</span></a></li>
+            <li><a href="services.html#book"><strong>Book a free chat</strong><span>Talk by phone or video. There's no cost.</span></a></li>
+            <li><a href="contact.html"><strong>Send a message</strong><span>Tell me what you need, and I'll reply by email.</span></a></li>
+          </ul>
+          <p class="more">Got a question? Press "Ask a question" at the bottom of the page.</p>
+        </div>
+      </section>
     </main>
+
+    <!--footer-->
   </body>
 </html>
